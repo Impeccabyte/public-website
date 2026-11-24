@@ -74,10 +74,12 @@ function impeccabyte_site_metatags_alter(array &$metatags, array &$context) {
 function impeccabyte_site_share_image(array &$metatags): void {
   $images = [
     '/pricing' => 'pricing',
-    '/solutions/dual-pricing' => 'dual-pricing',
     '/hardware/clover-flex' => 'clover-flex',
     '/travel' => 'travel',
   ];
+  foreach (['dual-pricing', 'chargeback-protection', 'funding', 'in-person', 'integrations', 'interchange-plus', 'on-the-go', 'online', 'recurring-billing'] as $slug) {
+    $images['/solutions/' . $slug] = $slug;
+  }
   foreach (['restaurants', 'food-trucks', 'retail', 'salons-and-spas', 'home-services', 'healthcare', 'auto-repair', 'professional-services', 'nonprofits', 'pop-ups-and-markets', 'specialty'] as $slug) {
     $images['/industries/' . $slug] = $slug;
   }
