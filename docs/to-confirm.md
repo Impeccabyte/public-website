@@ -8,6 +8,7 @@ Site-wide items that were already open (phone, address, rates, contract terms, t
 
 - **Logos.** Permission and usage rules for every third-party logo shown: the six partner logos in the Home strip, the three gateway logos on Online, and the nine platform logos on Integrations (DoorDash, Uber Eats, Grubhub, Shopify, WooCommerce, BigCommerce, Magento, QuickBooks, Xero). Sources are in each `scripts/content/assets/*logos/README.md`.
 - **Photos.** Every page photo is a generated illustration (Higgsfield). Replace with real photography when there is some. Screens show sample amounts only on Online ($420.00 invoice, $48.00 checkout, card ending 4242).
+- **HubSpot tracking and the privacy policy.** Since 2026-12-24 every page loads the HubSpot tracking code, which sets cookies and records visits, and the quote form sends leads to HubSpot. Confirm the GetTerms privacy policy at `/privacy` names HubSpot (or analytics and CRM providers) and cookies, and decide whether visitors need a cookie notice or consent banner.
 - **Log in link.** Points at `app.impeccabyte.com`; the merchant app MVP is at `pos.impeccabyte.com`. Confirm which.
 
 ## Pricing (`/pricing`)

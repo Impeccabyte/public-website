@@ -111,6 +111,12 @@ class SettingsForm extends ConfigFormBase {
       '#default_value' => $config->get('hubspot_region'),
       '#size' => 10,
     ];
+    $form['quote_form']['hubspot_tracking'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Load the HubSpot tracking code'),
+      '#description' => $this->t('Adds the HubSpot tracking code for this account to every page except the admin, so HubSpot records visits and ties them to the people who fill in its forms.'),
+      '#default_value' => $config->get('hubspot_tracking'),
+    ];
     $form['service_area'] = [
       '#type' => 'textarea',
       '#title' => $this->t('Service area'),
@@ -157,6 +163,7 @@ class SettingsForm extends ConfigFormBase {
     $config->set('forms_base_url', rtrim(trim((string) $form_state->getValue('forms_base_url')), '/'));
     $config->set('quote_form_id', trim((string) $form_state->getValue('quote_form_id')));
     $config->set('specialty_form_id', trim((string) $form_state->getValue('specialty_form_id')));
+    $config->set('hubspot_tracking', (bool) $form_state->getValue('hubspot_tracking'));
     foreach (['hubspot_quote_form_id', 'hubspot_portal_id', 'hubspot_region'] as $key) {
       $config->set($key, trim((string) $form_state->getValue($key)));
     }

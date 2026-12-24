@@ -50,6 +50,9 @@ impeccabyte_site.settings:
     hubspot_quote_form_id:
       type: string
       label: 'HubSpot quote form ID'
+    hubspot_tracking:
+      type: boolean
+      label: 'Load the HubSpot tracking code'
     service_area:
       type: sequence
       label: 'Service area'

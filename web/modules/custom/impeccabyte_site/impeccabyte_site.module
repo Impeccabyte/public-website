@@ -113,6 +113,7 @@ function impeccabyte_site_share_image(array &$metatags): void {
  * Business Profile's service area (2026-11-23).
  */
 function impeccabyte_site_page_attachments(array &$attachments) {
+  _impeccabyte_site_hubspot_tracking($attachments);
   if (!\Drupal::service('path.matcher')->isFrontPage()) {
     return;
   }
@@ -142,4 +143,39 @@ function impeccabyte_site_page_attachments(array &$attachments) {
   ];
   $attachments['#cache']['tags'][] = 'config:impeccabyte_site.settings';
   $attachments['#cache']['tags'][] = 'config:system.site';
+}
+
+/**
+ * Adds the HubSpot tracking code to every page outside the admin.
+ *
+ * It uses the HubSpot account ID and region from the site settings, and
+ * "Load the HubSpot tracking code" turns it off (Embedded forms, at
+ * /admin/config/system/impeccabyte). Added 2026-12-24.
+ */
+function _impeccabyte_site_hubspot_tracking(array &$attachments): void {
+  $config = \Drupal::config('impeccabyte_site.settings');
+  $attachments['#cache']['tags'][] = 'config:impeccabyte_site.settings';
+  $attachments['#cache']['contexts'][] = 'route';
+  $portal = (string) $config->get('hubspot_portal_id');
+  $region = (string) $config->get('hubspot_region');
+  if (!$config->get('hubspot_tracking') || !preg_match('/^\d+$/', $portal) || !preg_match('/^[a-z0-9]+$/', $region)) {
+    return;
+  }
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    return;
+  }
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#type' => 'html_tag',
+      '#tag' => 'script',
+      '#attributes' => [
+        'id' => 'hs-script-loader',
+        'async' => TRUE,
+        'defer' => TRUE,
+        'src' => 'https://js-' . $region . '.hs-scripts.com/' . $portal . '.js',
+      ],
+      '#value' => '',
+    ],
+    'impeccabyte_site_hubspot_tracking',
+  ];
 }
