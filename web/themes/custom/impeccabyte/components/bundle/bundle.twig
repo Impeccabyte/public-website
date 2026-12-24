@@ -21,9 +21,13 @@
           {% endfor %}
         </ul>
         {% if addons %}
-          <ul class="bundle__addons" aria-label="{{ 'Optional add-ons'|t }}">
-            {% for addon in addons %}<li>{{ include('impeccabyte:badge', {label: 'Add: @name'|t({'@name': addon}), variant: 'neutral'}, with_context = false) }}</li>{% endfor %}
-          </ul>
+          {# Plain text, not chips: the add-ons are noted for the quote and do not change the estimate. #}
+          <div class="bundle__addons">
+            <p class="bundle__addons-title" id="{{ id }}-addons">{{ 'Optional add-ons'|t }}</p>
+            <ul class="bundle__addons-list" aria-labelledby="{{ id }}-addons">
+              {% for addon in addons %}<li>{{ include('impeccabyte:icon', {name: 'plus', size: 16}, with_context = false) }}{{ addon|first|upper ~ addon|slice(1) }}</li>{% endfor %}
+            </ul>
+          </div>
         {% endif %}
       </div>
       {# A setup with no hardware has nothing to estimate: show the quote prompt. #}
