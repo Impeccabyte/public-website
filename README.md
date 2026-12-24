@@ -63,7 +63,7 @@ The "Show prices" setting at `/admin/config/system/impeccabyte` is on in the exp
 
 ## Leads
 
-The Get a quote page and the statement review on Pricing show the quote form from the Impeccabyte app (`app.impeccabyte.com`) in place of the Drupal forms, so those requests arrive in the app, not in Drupal. The specialty industry pages show the app's specialty prequalification form in place of the Drupal one. The form IDs and app address are site settings (Embedded forms, at `/admin/config/system/impeccabyte`). The app only serves its forms to impeccabyte.com, so a local site shows "This form can't be shown on this site" inside them.
+The Get a quote page and the statement review on Pricing show the HubSpot quote form in place of the Drupal forms, so those requests arrive in HubSpot, not in Drupal. The specialty industry pages show the specialty prequalification form from the Impeccabyte app (`app.impeccabyte.com`) in place of the Drupal one. The HubSpot account ID, region and form ID, and the app's form IDs and address, are site settings (Embedded forms, at `/admin/config/system/impeccabyte`). Clear the HubSpot form ID to go back to the app's quote form. The app only serves its forms to impeccabyte.com, so a local site shows "This form can't be shown on this site" inside them.
 
 Every form saves its submissions in Drupal (`/admin/structure/webform`). Each also has an Intercom handler and an Apollo placeholder, both off.
 

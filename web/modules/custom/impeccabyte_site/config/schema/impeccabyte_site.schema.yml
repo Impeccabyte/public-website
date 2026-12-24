@@ -41,6 +41,15 @@ impeccabyte_site.settings:
     specialty_form_id:
       type: string
       label: 'Embedded specialty prequalification form ID'
+    hubspot_portal_id:
+      type: string
+      label: 'HubSpot account ID'
+    hubspot_region:
+      type: string
+      label: 'HubSpot region'
+    hubspot_quote_form_id:
+      type: string
+      label: 'HubSpot quote form ID'
     service_area:
       type: sequence
       label: 'Service area'

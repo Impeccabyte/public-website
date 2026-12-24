@@ -136,13 +136,14 @@ function impeccabyte_preprocess_page(array &$variables) {
       'eyebrow' => t('Get a quote'),
       'heading' => t("Tell us about your business. We'll handle the rest."),
       'accent_word' => t('handle'),
-      'intro' => t('Three short steps, about two minutes. A local specialist will follow up with a written quote.'),
+      'intro' => t('A few questions about your business and how you take payments. A local specialist will follow up with a written quote.'),
       'points' => [
         ['icon' => 'message-circle', 'title' => t('Reply within one business day'), 'body' => t('From a real person in Austin.')],
         ['icon' => 'file-check', 'title' => t('Every fee in writing'), 'body' => t('No surprises on your first statement.')],
         ['icon' => 'shield-check', 'title' => t('No obligation'), 'body' => t('A quote is just a quote. We never sell your info.')],
       ],
-      // The form itself comes from the Impeccabyte app (2026-11-23).
+      // The form itself comes from HubSpot (2026-12-24), or the Impeccabyte
+      // app when no HubSpot form is set.
       'embed' => _impeccabyte_quote_embed(),
       // No customer quote until a real, approved one is supplied (the
       // example was removed on 2026-11-23). Add one as 'quote' => ['text' =>
@@ -784,7 +785,8 @@ function _impeccabyte_bundle_item_icon($node, string $title): string {
 }
 
 /**
- * A form from the Impeccabyte app, or NULL when it is not set up.
+ * The quote form from HubSpot or a form from the Impeccabyte app, or NULL
+ * when it is not set up.
  *
  * $setting names the site setting that holds the form ID: quote_form_id
  * (Get a quote and the statement review) or specialty_form_id (specialty
@@ -793,6 +795,10 @@ function _impeccabyte_bundle_item_icon($node, string $title): string {
  */
 function _impeccabyte_quote_embed(string $setting = 'quote_form_id'): ?array {
   $config = \Drupal::config('impeccabyte_site.settings');
+  // The quote form comes from HubSpot when one is set (2026-12-24).
+  if ($setting === 'quote_form_id' && ($hubspot = _impeccabyte_hubspot_form((string) $config->get('hubspot_quote_form_id')))) {
+    return $hubspot;
+  }
   $id = (string) $config->get($setting);
   $base = rtrim((string) $config->get('forms_base_url'), '/');
   if ($id === '' || $base === '') {
@@ -804,6 +810,32 @@ function _impeccabyte_quote_embed(string $setting = 'quote_form_id'): ?array {
     '#props' => [
       'form_id' => $id,
       'script' => $base . '/embed/' . rawurlencode($id) . '.js',
+      'email' => $config->get('email'),
+    ],
+    '#cache' => ['tags' => ['config:impeccabyte_site.settings']],
+  ];
+}
+
+/**
+ * A HubSpot form, or NULL when the HubSpot account is not set up.
+ *
+ * The account ID and region are site settings (Embedded forms, at
+ * /admin/config/system/impeccabyte).
+ */
+function _impeccabyte_hubspot_form(string $form_id): ?array {
+  $config = \Drupal::config('impeccabyte_site.settings');
+  $portal = (string) $config->get('hubspot_portal_id');
+  $region = (string) $config->get('hubspot_region');
+  if ($form_id === '' || !preg_match('/^\d+$/', $portal) || !preg_match('/^[a-z0-9]+$/', $region)) {
+    return NULL;
+  }
+  return [
+    '#type' => 'component',
+    '#component' => 'impeccabyte:hubspot-form',
+    '#props' => [
+      'portal_id' => $portal,
+      'region' => $region,
+      'form_id' => $form_id,
       'email' => $config->get('email'),
     ],
     '#cache' => ['tags' => ['config:impeccabyte_site.settings']],

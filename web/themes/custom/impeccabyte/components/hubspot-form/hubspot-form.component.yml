@@ -1,0 +1,12 @@
+name: HubSpot form
+description: 'A HubSpot form (the quote form), with a loading skeleton and a fallback if it never loads.'
+# Props:
+#   portal_id: HubSpot account (portal) ID
+#   region: HubSpot data region, such as na2
+#   form_id: HubSpot form ID
+#   email: Contact email for the fallback message
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/components.impeccabyte--quote-embed

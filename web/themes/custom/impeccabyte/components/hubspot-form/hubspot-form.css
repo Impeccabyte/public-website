@@ -1,0 +1,3 @@
+/* The skeleton, fallback and loaded states come from quote-embed.css. */
+.hubspot-form .hs-form-frame { width: 100%; }
+.hubspot-form:not(.is-loaded) .hs-form-frame { position: absolute; inset: 0; visibility: hidden; }

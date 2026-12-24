@@ -72,7 +72,7 @@ class SettingsForm extends ConfigFormBase {
     $form['quote_form'] = [
       '#type' => 'details',
       '#title' => $this->t('Embedded forms'),
-      '#description' => $this->t('Forms from the Impeccabyte app, shown in place of the Drupal forms.'),
+      '#description' => $this->t('Forms from HubSpot and the Impeccabyte app, shown in place of the Drupal forms.'),
       '#open' => TRUE,
     ];
     $form['quote_form']['forms_base_url'] = [
@@ -83,7 +83,7 @@ class SettingsForm extends ConfigFormBase {
     $form['quote_form']['quote_form_id'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Quote form ID'),
-      '#description' => $this->t('Used on the Get a quote page and the statement review on Pricing. The data-ib-form value in the embed code.'),
+      '#description' => $this->t('Used on the Get a quote page and the statement review on Pricing when no HubSpot quote form is set. The data-ib-form value in the embed code.'),
       '#default_value' => $config->get('quote_form_id'),
     ];
     $form['quote_form']['specialty_form_id'] = [
@@ -91,6 +91,25 @@ class SettingsForm extends ConfigFormBase {
       '#title' => $this->t('Specialty prequalification form ID'),
       '#description' => $this->t('Used on the specialty industry pages. The data-ib-form value in the embed code.'),
       '#default_value' => $config->get('specialty_form_id'),
+    ];
+    $form['quote_form']['hubspot_quote_form_id'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('HubSpot quote form ID'),
+      '#description' => $this->t('Used on the Get a quote page and the statement review on Pricing, in place of the app quote form. The data-form-id value in the HubSpot embed code. Leave empty to use the app quote form.'),
+      '#default_value' => $config->get('hubspot_quote_form_id'),
+    ];
+    $form['quote_form']['hubspot_portal_id'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('HubSpot account ID'),
+      '#description' => $this->t('The data-portal-id value in the HubSpot embed code.'),
+      '#default_value' => $config->get('hubspot_portal_id'),
+    ];
+    $form['quote_form']['hubspot_region'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('HubSpot region'),
+      '#description' => $this->t('The data-region value in the HubSpot embed code, such as na2.'),
+      '#default_value' => $config->get('hubspot_region'),
+      '#size' => 10,
     ];
     $form['service_area'] = [
       '#type' => 'textarea',
@@ -113,6 +132,20 @@ class SettingsForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
+  public function validateForm(array &$form, FormStateInterface $form_state): void {
+    parent::validateForm($form, $form_state);
+    // These values go into the address of HubSpot's embed script.
+    if (!preg_match('/^\d*$/', trim((string) $form_state->getValue('hubspot_portal_id')))) {
+      $form_state->setErrorByName('hubspot_portal_id', $this->t('The HubSpot account ID is a number.'));
+    }
+    if (!preg_match('/^[a-z0-9]*$/', trim((string) $form_state->getValue('hubspot_region')))) {
+      $form_state->setErrorByName('hubspot_region', $this->t('The HubSpot region is lower-case letters and numbers, such as na2.'));
+    }
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $config = $this->config('impeccabyte_site.settings')
       ->set('show_prices', (bool) $form_state->getValue('show_prices'))
@@ -124,6 +157,9 @@ class SettingsForm extends ConfigFormBase {
     $config->set('forms_base_url', rtrim(trim((string) $form_state->getValue('forms_base_url')), '/'));
     $config->set('quote_form_id', trim((string) $form_state->getValue('quote_form_id')));
     $config->set('specialty_form_id', trim((string) $form_state->getValue('specialty_form_id')));
+    foreach (['hubspot_quote_form_id', 'hubspot_portal_id', 'hubspot_region'] as $key) {
+      $config->set($key, trim((string) $form_state->getValue($key)));
+    }
     $cities = array_map('trim', preg_split('/\R/', (string) $form_state->getValue('service_area')));
     $config->set('service_area', array_values(array_unique(array_filter($cities, 'strlen'))));
     $config->save();
