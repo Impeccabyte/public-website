@@ -3,3 +3,6 @@
 *.sql.gz
 .DS_Store
 /private/
+
+# IDE settings
+.idea/
