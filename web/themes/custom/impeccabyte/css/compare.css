@@ -1,5 +1,6 @@
 /* The compare tray and comparison page from the impeccabyte_compare module. */
 .compare-tray { position: sticky; bottom: var(--space-4); z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-4) 18px; border-radius: var(--radius-lg); background: var(--ink-900); color: var(--text-on-dark); box-shadow: var(--shadow-xl); }
+.compare-tray[hidden] { display: none; }
 .compare-tray__count { margin-right: 6px; font-weight: var(--fw-semibold); }
 .compare-tray__slots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .compare-tray__slot { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-2) 0 14px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--text-on-dark) 12%, transparent); font-size: var(--text-sm); }
@@ -14,4 +15,8 @@
 .compare-page__table { min-width: 640px; }
 .compare-page__table thead a { font-weight: var(--fw-semibold); }
 .compare-page__table ul { margin: 0; padding-left: var(--space-5); }
-@media (max-width: 760px) { .compare-tray__go { margin-left: 0; width: 100%; } }
+@media (max-width: 760px) {
+  .compare-tray__go { margin-left: 0; width: 100%; }
+  /* On a phone only the chosen devices show, so the tray covers less of the list. */
+  .compare-tray__slot--empty { display: none; }
+}

@@ -8,7 +8,7 @@
  * - compare_url: the comparison page.
  */
 #}
-<section class="compare-tray" aria-label="{{ 'Devices to compare'|t }}" data-compare-tray data-compare-max="{{ max }}" data-compare-url="{{ compare_url }}">
+<section class="compare-tray" aria-label="{{ 'Devices to compare'|t }}" data-compare-tray data-compare-max="{{ max }}" data-compare-url="{{ compare_url }}" hidden>
   <p class="compare-tray__count" aria-live="polite"><span data-compare-count data-template="{{ 'Compare (@count/@max)'|t }}">{{ 'Compare (@count/@max)'|t({'@count': 0, '@max': max}) }}</span></p>
   <ul class="compare-tray__slots" data-compare-slots data-empty-label="{{ 'Add a device'|t }}" data-remove-label="{{ 'Remove @name'|t }}">
     {% for i in 1..max %}<li class="compare-tray__slot compare-tray__slot--empty">{{ 'Add a device'|t }}</li>{% endfor %}

@@ -37,6 +37,8 @@
 
     document.querySelectorAll('[data-compare-tray]').forEach((tray) => {
       const max = Number(tray.dataset.compareMax) || MAX;
+      // The tray shows once a device is picked, so it never covers the list empty.
+      tray.hidden = items.length === 0;
       const count = tray.querySelector('[data-compare-count]');
       if (count) count.textContent = count.dataset.template.replace('@count', items.length).replace('@max', max);
       const slots = tray.querySelector('[data-compare-slots]');
@@ -58,7 +60,9 @@
               write(read().filter((other) => String(other.id) !== String(item.id)));
               render();
               // Focus stays in the tray after the removed chip disappears.
-              (slots.querySelector('.compare-tray__remove') || tray.querySelector('[data-compare-go]'))?.focus();
+              // With the last one gone the tray hides, so focus returns to that device's toggle.
+              const toggle = document.querySelector(`[data-compare-toggle][data-compare-id="${item.id}"]`);
+              (slots.querySelector('.compare-tray__remove') || (tray.hidden ? toggle : tray.querySelector('[data-compare-go]')))?.focus();
             });
             li.append(name, remove);
           }

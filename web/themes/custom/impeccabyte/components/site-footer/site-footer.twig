@@ -20,7 +20,9 @@
         <p>{{ 'Mailing address'|t }}<br>Impeccabyte<br>{{ address_line1 }}<br>{{ address_line2 }}</p>
         <ul>
           {% if phone %}<li><a href="{{ contact_url }}">{{ phone }}</a></li>{% endif %}
-          <li><a href="mailto:{{ email }}">{{ email }}</a></li>
+          {# A break after the @ keeps a long address inside its column. #}
+          {% set email_parts = email|split('@', 2) %}
+          <li><a href="mailto:{{ email }}">{{ email_parts|first }}{% if email_parts|length > 1 %}@<wbr>{{ email_parts|last }}{% endif %}</a></li>
         </ul>
       </div>
     </div>
