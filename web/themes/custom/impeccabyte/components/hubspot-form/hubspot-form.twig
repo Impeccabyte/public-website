@@ -1,6 +1,7 @@
 {#
-  HubSpot's embed script finds the hs-form-frame element and adds an iframe
-  with the form inside it. The skeleton sits beside that element, not in it,
+  HubSpot's developer embed script finds the hs-form-html element and adds the
+  form to it. If HubSpot refuses that embed, its script adds an iframe with the
+  form instead. The skeleton sits beside that element, not in it,
   so the script never has to clear it. hubspot-form.js hides the skeleton once
   the form has loaded, and shows a fallback if it has not after 15 seconds.
   The quote-embed component supplies the skeleton and fallback styles. The
@@ -18,7 +19,7 @@
       <span class="quote-embed__bar quote-embed__bar--button"></span>
     </div>
     <p class="visually-hidden" role="status">{{ 'Loading the form.'|t }}</p>
-    <div class="hs-form-frame" data-region="{{ region }}" data-form-id="{{ form_id }}" data-portal-id="{{ portal_id }}"></div>
+    <div class="hs-form-html" data-region="{{ region }}" data-form-id="{{ form_id }}" data-portal-id="{{ portal_id }}"></div>
   </div>
   <noscript>
     <p class="quote-embed__fallback">{{ 'This form needs JavaScript. Turn it on, or email'|t }} <a href="mailto:{{ email }}">{{ email }}</a> {{ fallback }}</p>

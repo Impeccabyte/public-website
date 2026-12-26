@@ -5,7 +5,7 @@ description: 'A HubSpot form (quote, specialty pre-qualification or newsletter),
 #   region: HubSpot data region, such as na2
 #   form_id: HubSpot form ID
 #   email: Contact email for the fallback message
-#   title: Names the form's iframe for screen readers
+#   title: Names the form for screen readers
 #   fallback: How the fallback message ends, after the email address
 #   variant: page (default), or newsletter for the short form on the dark footer
 libraryOverrides:

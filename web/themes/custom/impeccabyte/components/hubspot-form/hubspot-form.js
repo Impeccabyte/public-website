@@ -1,6 +1,6 @@
 /**
  * @file
- * Shows the HubSpot form once its iframe has loaded, and a fallback message
+ * Shows the HubSpot form once it has loaded, and a fallback message
  * if it has not after 15 seconds. A form that arrives later still replaces
  * the fallback.
  */
@@ -10,7 +10,7 @@
   Drupal.behaviors.impeccabyteHubspotForm = {
     attach(context) {
       once('hubspot-form', '[data-hubspot-form]', context).forEach((wrapper) => {
-        const target = wrapper.querySelector('.hs-form-frame');
+        const target = wrapper.querySelector('.hs-form-html');
         if (!target) {
           return;
         }
@@ -31,14 +31,19 @@
           iframe.addEventListener('load', ready, { once: true });
         };
         const check = () => {
-          const iframe = target.querySelector('iframe');
-          if (iframe) {
-            watch(iframe);
+          const form = target.querySelector('form');
+          if (form) {
+            // HubSpot labels every form "HubSpot Form" and heads each step
+            // with an h1. The page has its own h1.
+            form.setAttribute('aria-label', wrapper.dataset.formTitle);
+            form.querySelectorAll('h1').forEach((heading) => heading.setAttribute('aria-level', '2'));
+            ready();
             return true;
           }
-          // Some HubSpot embeds render the form straight into the page.
-          if (target.querySelector('form')) {
-            ready();
+          // HubSpot falls back to an iframe when it cannot use the page.
+          const iframe = target.querySelector('.hs-form-frame iframe');
+          if (iframe) {
+            watch(iframe);
             return true;
           }
           return false;

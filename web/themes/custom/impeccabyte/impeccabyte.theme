@@ -852,7 +852,9 @@ function _impeccabyte_quote_embed(string $setting = 'quote_form_id'): ?array {
  * The account ID and region are site settings (Embedded forms, at
  * /admin/config/system/impeccabyte). $props sets the component's optional
  * props. One script serves every form on the page, so it goes in the head
- * under a fixed key and loads once.
+ * under a fixed key and loads once. It is HubSpot's developer embed, which
+ * puts the form in the page instead of an iframe, so the theme can style it.
+ * HubSpot falls back to the iframe if the account loses that embed.
  */
 function _impeccabyte_hubspot_form(string $form_id, array $props = []): ?array {
   $config = \Drupal::config('impeccabyte_site.settings');
@@ -876,7 +878,7 @@ function _impeccabyte_hubspot_form(string $form_id, array $props = []): ?array {
           [
             '#type' => 'html_tag',
             '#tag' => 'script',
-            '#attributes' => ['src' => 'https://js-' . $region . '.hsforms.net/forms/embed/' . $portal . '.js', 'defer' => TRUE],
+            '#attributes' => ['src' => 'https://js-' . $region . '.hsforms.net/forms/embed/developer/' . $portal . '.js', 'defer' => TRUE],
             '#value' => '',
           ],
           'impeccabyte_hubspot_forms',
