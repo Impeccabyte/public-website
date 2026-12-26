@@ -27,7 +27,7 @@
   without a way to stop it. The second copy of the logos makes the loop
   seamless and is hidden from assistive technology.
 #}
-<section{{ attributes.addClass(['logo-strip', 'logo-strip--scroll']) }} aria-label="{{ 'Hardware and partners'|t }}" data-logo-strip style="--_duration: {{ logos|length * 5 }}s;">
+<section{{ attributes.addClass(['logo-strip', 'logo-strip--scroll']) }} aria-label="{{ 'Hardware and software'|t }}" data-logo-strip style="--_duration: {{ logos|length * 5 }}s;">
   <div class="logo-strip__inner">
     {% if intro %}<p class="logo-strip__intro">{{ intro }}</p>{% endif %}
     <div class="logo-strip__viewport">
@@ -43,7 +43,7 @@
   </div>
 </section>
 {% else %}
-<section{{ attributes.addClass('logo-strip') }} aria-label="{{ 'Hardware and partners'|t }}">
+<section{{ attributes.addClass('logo-strip') }} aria-label="{{ 'Hardware and software'|t }}">
   <div class="logo-strip__inner">
     {% if intro %}<p class="logo-strip__intro">{{ intro }}</p>{% endif %}
     <ul class="logo-strip__list">
