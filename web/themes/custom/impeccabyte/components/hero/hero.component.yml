@@ -9,6 +9,7 @@ description: 'The top of a page: headline with one italic clay word, lead, calls
 #   heading: Headline
 #   accent_word: Word set in italic clay
 #   intro: Lead
+#   note: Small print under the lead
 #   link: Primary link {url, title}
 #   link_secondary: Secondary link {url, title}
 #   checklist: List of short reassurances

@@ -1,0 +1,20 @@
+.meeting-scheduler__inner { max-width: var(--container-lg); gap: var(--space-2); }
+
+/* Holds the calendar's height, so the page does not jump as it loads. The same
+   number is in meeting-scheduler.js. */
+.meeting-scheduler__frame { position: relative; min-height: 764px; }
+.meeting-scheduler__frame iframe { display: block; }
+.meeting-scheduler__frame:not(.is-loaded) .meetings-iframe-container { position: absolute; inset: 0; visibility: hidden; }
+.meeting-scheduler__skeleton { position: absolute; inset: 0; border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-inset); }
+.meeting-scheduler__frame.is-loaded .meeting-scheduler__skeleton { display: none; }
+
+/* The calendar never answered: the email line below stands on its own. */
+.meeting-scheduler__frame.is-blocked { min-height: 0; height: 0; overflow: hidden; }
+
+.meeting-scheduler__email { margin: 0; text-align: center; color: var(--text-body); }
+.meeting-scheduler__email a { color: var(--text-link); text-decoration: underline; text-underline-offset: 0.2em; }
+.meeting-scheduler__email a:hover { color: var(--clay-700); }
+
+/* HubSpot's calendar is never narrower than 312px, so the smallest phones
+   give it part of the page's side padding. */
+@media (max-width: 400px) { .meeting-scheduler__frame { margin-inline: calc(-1 * var(--space-4)); } }

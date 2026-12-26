@@ -112,6 +112,15 @@ function impeccabyte_preprocess_page(array &$variables) {
   if (\Drupal::moduleHandler()->moduleExists('webform') && \Drupal::entityTypeManager()->getStorage('webform')->load('newsletter')) {
     $variables['newsletter'] = ['#type' => 'webform', '#webform' => 'newsletter'];
   }
+  // The signup comes from HubSpot when a form is set (2026-12-26).
+  $newsletter = _impeccabyte_hubspot_form((string) \Drupal::config('impeccabyte_site.settings')->get('hubspot_newsletter_form_id'), [
+    'variant' => 'newsletter',
+    'title' => t('Newsletter signup'),
+    'fallback' => t('and we will add you to the list.'),
+  ]);
+  if ($newsletter) {
+    $variables['newsletter'] = $newsletter;
+  }
 
   // The header marks the current section, so the chrome varies by path.
   $variables['chrome_cache'] = ['#cache' => ['tags' => $cache_tags, 'contexts' => ['url.path']]];
@@ -126,7 +135,7 @@ function impeccabyte_preprocess_page(array &$variables) {
   if (str_starts_with((string) $route->getRouteName(), 'view.') || in_array($route->getRouteName(), ['impeccabyte_compare.page'], TRUE)) {
     $own_title = TRUE;
   }
-  if ($route->getRouteName() === 'entity.webform.canonical' && ($webform = $route->getParameter('webform')) && in_array($webform->id(), ['get_a_quote'], TRUE)) {
+  if ($route->getRouteName() === 'entity.webform.canonical' && ($webform = $route->getParameter('webform')) && in_array($webform->id(), ['get_a_quote', 'specialty_prequal'], TRUE)) {
     $own_title = TRUE;
   }
   // The quote form sits in its own layout with a reassurance sidebar.
@@ -148,6 +157,22 @@ function impeccabyte_preprocess_page(array &$variables) {
       // No customer quote until a real, approved one is supplied (the
       // example was removed on 2026-11-23). Add one as 'quote' => ['text' =>
       // ..., 'source' => ...].
+    ];
+  }
+  // The specialty pre-qualification page, reached from the Specialty hub,
+  // takes the same layout.
+  if ($route->getRouteName() === 'entity.webform.canonical' && ($webform = $route->getParameter('webform')) && $webform->id() === 'specialty_prequal') {
+    $variables['quote_page'] = [
+      'eyebrow' => t('Specialty pre-qualification'),
+      'heading' => t('Tell us about your business first.'),
+      'accent_word' => t('first'),
+      'intro' => t('A few questions help us see what underwriting will ask for. We review your website before we send an application in.'),
+      'points' => [
+        ['icon' => 'message-circle', 'title' => t('Reply within one business day'), 'body' => t('From a local specialist, after we review your website.')],
+        ['icon' => 'file-check', 'title' => t('Not an application'), 'body' => t('Sending this form is not an application and not an approval.')],
+        ['icon' => 'shield-check', 'title' => t('Maverick and its sponsor banks decide'), 'body' => t('We help you apply with the right paperwork. We never sell your information.')],
+      ],
+      'embed' => _impeccabyte_quote_embed('specialty_form_id'),
     ];
   }
   $variables['fallback_title'] = NULL;
@@ -377,9 +402,17 @@ function impeccabyte_preprocess_paragraph(array &$variables) {
       $data['email'] = \Drupal::config('impeccabyte_site.settings')->get('email');
       break;
 
+    case 'meeting_scheduler':
+      // One address for every scheduler, from the site settings.
+      $settings = \Drupal::config('impeccabyte_site.settings');
+      $url = (string) $settings->get('hubspot_scheduler_url');
+      $data['url'] = str_starts_with($url, 'https://') ? strtok($url, '?#') . '?embed=true' : '';
+      $data['email'] = $settings->get('email');
+      break;
+
     case 'webform_embed':
       $data['form'] = $data['webform'] ? ['#type' => 'webform', '#webform' => $data['webform']] : NULL;
-      // Forms from the Impeccabyte app replace the Drupal ones (2026-11-23):
+      // Forms from HubSpot or the Impeccabyte app replace the Drupal ones:
       // the quote form for quote and statement requests, and the specialty
       // prequalification form on specialty industry pages.
       $app_forms = ['get_a_quote' => 'quote_form_id', 'statement_review' => 'quote_form_id', 'specialty_prequal' => 'specialty_form_id'];
@@ -785,7 +818,7 @@ function _impeccabyte_bundle_item_icon($node, string $title): string {
 }
 
 /**
- * The quote form from HubSpot or a form from the Impeccabyte app, or NULL
+ * A form from HubSpot or, failing that, from the Impeccabyte app, or NULL
  * when it is not set up.
  *
  * $setting names the site setting that holds the form ID: quote_form_id
@@ -795,9 +828,14 @@ function _impeccabyte_bundle_item_icon($node, string $title): string {
  */
 function _impeccabyte_quote_embed(string $setting = 'quote_form_id'): ?array {
   $config = \Drupal::config('impeccabyte_site.settings');
-  // The quote form comes from HubSpot when one is set (2026-12-24).
-  if ($setting === 'quote_form_id' && ($hubspot = _impeccabyte_hubspot_form((string) $config->get('hubspot_quote_form_id')))) {
-    return $hubspot;
+  // HubSpot's forms come first when they are set (the quote form since
+  // 2026-12-24, specialty pre-qualification since 2026-12-26).
+  $hubspot = [
+    'quote_form_id' => ['hubspot_quote_form_id', t('Quote request form')],
+    'specialty_form_id' => ['hubspot_specialty_form_id', t('Specialty pre-qualification form')],
+  ][$setting] ?? NULL;
+  if ($hubspot && ($form = _impeccabyte_hubspot_form((string) $config->get($hubspot[0]), ['title' => $hubspot[1]]))) {
+    return $form;
   }
   $id = (string) $config->get($setting);
   $base = rtrim((string) $config->get('forms_base_url'), '/');
@@ -820,9 +858,13 @@ function _impeccabyte_quote_embed(string $setting = 'quote_form_id'): ?array {
  * A HubSpot form, or NULL when the HubSpot account is not set up.
  *
  * The account ID and region are site settings (Embedded forms, at
- * /admin/config/system/impeccabyte).
+ * /admin/config/system/impeccabyte). $props sets the component's optional
+ * props. One script serves every form on the page, so it goes in the head
+ * under a fixed key and loads once. It is HubSpot's developer embed, which
+ * puts the form in the page instead of an iframe, so the theme can style it.
+ * HubSpot falls back to the iframe if the account loses that embed.
  */
-function _impeccabyte_hubspot_form(string $form_id): ?array {
+function _impeccabyte_hubspot_form(string $form_id, array $props = []): ?array {
   $config = \Drupal::config('impeccabyte_site.settings');
   $portal = (string) $config->get('hubspot_portal_id');
   $region = (string) $config->get('hubspot_region');
@@ -837,6 +879,19 @@ function _impeccabyte_hubspot_form(string $form_id): ?array {
       'region' => $region,
       'form_id' => $form_id,
       'email' => $config->get('email'),
+    ] + $props,
+    '#attached' => [
+      'html_head' => [
+        [
+          [
+            '#type' => 'html_tag',
+            '#tag' => 'script',
+            '#attributes' => ['src' => 'https://js-' . $region . '.hsforms.net/forms/embed/developer/' . $portal . '.js', 'defer' => TRUE],
+            '#value' => '',
+          ],
+          'impeccabyte_hubspot_forms',
+        ],
+      ],
     ],
     '#cache' => ['tags' => ['config:impeccabyte_site.settings']],
   ];

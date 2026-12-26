@@ -1,10 +1,13 @@
 name: HubSpot form
-description: 'A HubSpot form (the quote form), with a loading skeleton and a fallback if it never loads.'
+description: 'A HubSpot form (quote, specialty pre-qualification or newsletter), with a loading skeleton and a fallback if it never loads.'
 # Props:
 #   portal_id: HubSpot account (portal) ID
 #   region: HubSpot data region, such as na2
 #   form_id: HubSpot form ID
 #   email: Contact email for the fallback message
+#   title: Names the form for screen readers
+#   fallback: How the fallback message ends, after the email address
+#   variant: page (default), or newsletter for the short form on the dark footer
 libraryOverrides:
   dependencies:
     - core/drupal

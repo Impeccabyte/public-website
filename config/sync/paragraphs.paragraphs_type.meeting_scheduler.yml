@@ -1,0 +1,10 @@
+uuid: 7ebddb6a-481c-414a-a71e-a3ec0c3daf3a
+langcode: en
+status: true
+dependencies: {  }
+id: meeting_scheduler
+label: 'Meeting scheduler'
+icon_uuid: null
+icon_default: null
+description: 'The HubSpot calendar for booking a meeting. Its address is in the Impeccabyte settings.'
+behavior_plugins: {  }

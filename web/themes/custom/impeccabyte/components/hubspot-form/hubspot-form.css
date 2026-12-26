@@ -1,3 +1,31 @@
 /* The skeleton, fallback and loaded states come from quote-embed.css. */
-.hubspot-form .hs-form-frame { width: 100%; }
-.hubspot-form:not(.is-loaded) .hs-form-frame { position: absolute; inset: 0; visibility: hidden; }
+.hubspot-form .hs-form-html { width: 100%; }
+.hubspot-form:not(.is-loaded) .hs-form-html { position: absolute; inset: 0; visibility: hidden; }
+
+/* HubSpot pads its forms by 40px, so the card around one adds no padding. */
+.form-card:has(.hubspot-form.is-loaded) { padding: 0; overflow: hidden; }
+
+/* Links in the form's text, visited or not. Clay on white is 5.7:1, and the
+   footer's amber on clove is 6.7:1. */
+.hubspot-form .hs-form-html a,
+.hubspot-form .hs-form-html a:visited { color: var(--text-link); text-decoration: underline; text-underline-offset: 0.2em; }
+.hubspot-form .hs-form-html a:hover { color: var(--clay-700); }
+.hubspot-form--newsletter .hs-form-html a,
+.hubspot-form--newsletter .hs-form-html a:visited { display: inline; padding: 0; color: var(--amber-400); }
+.hubspot-form--newsletter .hs-form-html a:hover { color: var(--amber-200); }
+
+/* The footer signup: one field on the dark footer. */
+.hubspot-form--newsletter .quote-embed__frame { min-height: 200px; }
+.hubspot-form--newsletter .quote-embed__bar { background: var(--clove-700); animation: none; }
+.hubspot-form--newsletter .quote-embed__fallback { border-color: var(--clove-600); background: var(--clove-700); color: var(--text-on-dark); }
+.hubspot-form--newsletter .quote-embed__fallback a { display: inline; color: var(--white); }
+
+/* The site's fonts and input corners in place of the form editor's web-safe
+   ones. HubSpot's own variables, so they reach every step. */
+.hubspot-form .hs-form-html {
+  --hsf-global__font-family: var(--font-sans);
+  --hsf-heading__font-family: var(--font-display);
+  --hsf-field-input__border-radius: var(--radius-md);
+  --hsf-field-textarea__border-radius: var(--radius-md);
+  --hsf-field-textarea__border-width: 1px;
+}

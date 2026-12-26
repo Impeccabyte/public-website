@@ -14,6 +14,7 @@
         {%- endif -%}
       </h1>
       {% if intro %}<p class="lead hero__lead">{{ intro }}</p>{% endif %}
+      {% if note %}<p class="hero__note">{{ note }}</p>{% endif %}
       {% if search %}<div class="hero__search">{{ search }}</div>{% endif %}
       {% if link.url or link_secondary.url %}
         <div class="hero__actions">

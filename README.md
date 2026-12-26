@@ -63,9 +63,19 @@ The "Show prices" setting at `/admin/config/system/impeccabyte` is on in the exp
 
 ## Leads
 
-The Get a quote page and the statement review on Pricing show the HubSpot quote form in place of the Drupal forms, so those requests arrive in HubSpot, not in Drupal. The specialty industry pages show the specialty prequalification form from the Impeccabyte app (`app.impeccabyte.com`) in place of the Drupal one. The HubSpot account ID, region and form ID, and the app's form IDs and address, are site settings (Embedded forms, at `/admin/config/system/impeccabyte`). Clear the HubSpot form ID to go back to the app's quote form. The app only serves its forms to impeccabyte.com, so a local site shows "This form can't be shown on this site" inside them.
+The Get a quote page and the statement review on Pricing show the HubSpot quote form in place of the Drupal forms, so those requests arrive in HubSpot, not in Drupal. The specialty industry pages and `/industries/specialty/pre-qualify` show the HubSpot specialty pre-qualification form the same way. The HubSpot account ID, region and form IDs, and the app's form IDs and address, are site settings (Embedded forms, at `/admin/config/system/impeccabyte`). The newsletter signup in the footer is a HubSpot form too, so signups arrive in HubSpot. Clear a HubSpot form ID to go back to the form it replaced: the app's quote or specialty form (`app.impeccabyte.com`), or the Drupal newsletter form. The app only serves its forms to impeccabyte.com, so a local site shows "This form can't be shown on this site" inside them.
 
 Every page outside the admin also loads the HubSpot tracking code for the same account, so HubSpot records visits and ties them to the people who fill in its forms. "Load the HubSpot tracking code" in the same settings turns it off.
+
+After a form is sent, HubSpot redirects to a thank-you page. That redirect is set on the form in HubSpot, not here:
+
+| Page | For |
+| --- | --- |
+| `/get-a-quote/thank-you` | The quote form, on Get a quote and Pricing. Has the scheduler. |
+| `/industries/specialty/pre-qualify/thank-you` | Specialty answers that can book a meeting right away. Has the scheduler. |
+| `/industries/specialty/pre-qualify/received` | Specialty answers that need a review first. No scheduler. |
+
+The scheduler is the "Meeting scheduler" page section. Its address is the "HubSpot scheduler address" in the same settings, so it changes in one place. The three pages have "Hide from search engines" ticked, which adds noindex and keeps them out of the sitemap.
 
 Every form saves its submissions in Drupal (`/admin/structure/webform`). Each also has an Intercom handler and an Apollo placeholder, both off.
 
