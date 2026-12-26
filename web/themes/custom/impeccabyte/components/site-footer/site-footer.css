@@ -14,6 +14,11 @@
 .site-footer__newsletter .form-actions { margin: 0; }
 .site-footer__newsletter .messages, .site-footer__newsletter .webform-confirmation { flex-basis: 100%; }
 .site-footer__newsletter .webform-confirmation { color: var(--white); font-weight: var(--fw-semibold); }
+/* HubSpot pads its form by 40px on the same clove, so pull it out to line the
+   field up with the column. The clip keeps that from widening the page on
+   phones. */
+.site-footer { overflow-x: clip; }
+.site-footer__newsletter .hubspot-form.is-loaded { margin: calc(-1 * var(--space-10)); }
 .site-footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-8); padding-block: var(--space-12); }
 .site-footer__col { display: flex; flex-direction: column; gap: var(--space-3); line-height: var(--lh-body); }
 .site-footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }

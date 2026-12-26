@@ -112,6 +112,15 @@ function impeccabyte_preprocess_page(array &$variables) {
   if (\Drupal::moduleHandler()->moduleExists('webform') && \Drupal::entityTypeManager()->getStorage('webform')->load('newsletter')) {
     $variables['newsletter'] = ['#type' => 'webform', '#webform' => 'newsletter'];
   }
+  // The signup comes from HubSpot when a form is set (2026-12-26).
+  $newsletter = _impeccabyte_hubspot_form((string) \Drupal::config('impeccabyte_site.settings')->get('hubspot_newsletter_form_id'), [
+    'variant' => 'newsletter',
+    'title' => t('Newsletter signup'),
+    'fallback' => t('and we will add you to the list.'),
+  ]);
+  if ($newsletter) {
+    $variables['newsletter'] = $newsletter;
+  }
 
   // The header marks the current section, so the chrome varies by path.
   $variables['chrome_cache'] = ['#cache' => ['tags' => $cache_tags, 'contexts' => ['url.path']]];
@@ -820,9 +829,11 @@ function _impeccabyte_quote_embed(string $setting = 'quote_form_id'): ?array {
  * A HubSpot form, or NULL when the HubSpot account is not set up.
  *
  * The account ID and region are site settings (Embedded forms, at
- * /admin/config/system/impeccabyte).
+ * /admin/config/system/impeccabyte). $props sets the component's optional
+ * props. One script serves every form on the page, so it goes in the head
+ * under a fixed key and loads once.
  */
-function _impeccabyte_hubspot_form(string $form_id): ?array {
+function _impeccabyte_hubspot_form(string $form_id, array $props = []): ?array {
   $config = \Drupal::config('impeccabyte_site.settings');
   $portal = (string) $config->get('hubspot_portal_id');
   $region = (string) $config->get('hubspot_region');
@@ -837,6 +848,19 @@ function _impeccabyte_hubspot_form(string $form_id): ?array {
       'region' => $region,
       'form_id' => $form_id,
       'email' => $config->get('email'),
+    ] + $props,
+    '#attached' => [
+      'html_head' => [
+        [
+          [
+            '#type' => 'html_tag',
+            '#tag' => 'script',
+            '#attributes' => ['src' => 'https://js-' . $region . '.hsforms.net/forms/embed/' . $portal . '.js', 'defer' => TRUE],
+            '#value' => '',
+          ],
+          'impeccabyte_hubspot_forms',
+        ],
+      ],
     ],
     '#cache' => ['tags' => ['config:impeccabyte_site.settings']],
   ];

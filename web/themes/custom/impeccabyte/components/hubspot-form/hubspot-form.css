@@ -1,3 +1,9 @@
 /* The skeleton, fallback and loaded states come from quote-embed.css. */
 .hubspot-form .hs-form-frame { width: 100%; }
 .hubspot-form:not(.is-loaded) .hs-form-frame { position: absolute; inset: 0; visibility: hidden; }
+
+/* The footer signup: one field on the dark footer. */
+.hubspot-form--newsletter .quote-embed__frame { min-height: 200px; }
+.hubspot-form--newsletter .quote-embed__bar { background: var(--clove-700); animation: none; }
+.hubspot-form--newsletter .quote-embed__fallback { border-color: var(--clove-600); background: var(--clove-700); color: var(--text-on-dark); }
+.hubspot-form--newsletter .quote-embed__fallback a { display: inline; color: var(--white); }

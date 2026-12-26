@@ -98,6 +98,12 @@ class SettingsForm extends ConfigFormBase {
       '#description' => $this->t('Used on the Get a quote page and the statement review on Pricing, in place of the app quote form. The data-form-id value in the HubSpot embed code. Leave empty to use the app quote form.'),
       '#default_value' => $config->get('hubspot_quote_form_id'),
     ];
+    $form['quote_form']['hubspot_newsletter_form_id'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('HubSpot newsletter form ID'),
+      '#description' => $this->t('Used for the newsletter signup in the footer. The data-form-id value in the HubSpot embed code. Leave empty to use the Drupal newsletter form.'),
+      '#default_value' => $config->get('hubspot_newsletter_form_id'),
+    ];
     $form['quote_form']['hubspot_portal_id'] = [
       '#type' => 'textfield',
       '#title' => $this->t('HubSpot account ID'),
@@ -164,7 +170,7 @@ class SettingsForm extends ConfigFormBase {
     $config->set('quote_form_id', trim((string) $form_state->getValue('quote_form_id')));
     $config->set('specialty_form_id', trim((string) $form_state->getValue('specialty_form_id')));
     $config->set('hubspot_tracking', (bool) $form_state->getValue('hubspot_tracking'));
-    foreach (['hubspot_quote_form_id', 'hubspot_portal_id', 'hubspot_region'] as $key) {
+    foreach (['hubspot_quote_form_id', 'hubspot_newsletter_form_id', 'hubspot_portal_id', 'hubspot_region'] as $key) {
       $config->set($key, trim((string) $form_state->getValue($key)));
     }
     $cities = array_map('trim', preg_split('/\R/', (string) $form_state->getValue('service_area')));

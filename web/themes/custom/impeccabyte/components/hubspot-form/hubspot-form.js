@@ -26,6 +26,8 @@
             return;
           }
           iframe.dataset.hubspotWatched = '1';
+          // HubSpot titles every iframe "Form".
+          iframe.title = wrapper.dataset.formTitle;
           iframe.addEventListener('load', ready, { once: true });
         };
         const check = () => {
@@ -42,8 +44,13 @@
           return false;
         };
         // HubSpot also announces a rendered form on the window, which covers
-        // an iframe that loaded before this ran.
-        window.addEventListener('hs-form-event:on-ready', ready, { once: true });
+        // an iframe that loaded before this ran. A page can hold more than one
+        // form, so only this form's event counts.
+        window.addEventListener('hs-form-event:on-ready', (event) => {
+          if (event.detail?.formId === target.dataset.formId) {
+            ready();
+          }
+        });
         if (!check()) {
           const observer = new MutationObserver(() => {
             if (check()) {
@@ -68,7 +75,7 @@
             link.textContent = email;
             message.append(link, ' ');
           }
-          message.append(Drupal.t('and a local specialist will reply.'));
+          message.append(wrapper.dataset.formFallback);
           wrapper.querySelector('.quote-embed__skeleton')?.replaceWith(message);
           wrapper.querySelector('.visually-hidden[role="status"]')?.remove();
           wrapper.removeAttribute('aria-busy');
