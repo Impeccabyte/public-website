@@ -19,3 +19,13 @@
 .hubspot-form--newsletter .quote-embed__bar { background: var(--clove-700); animation: none; }
 .hubspot-form--newsletter .quote-embed__fallback { border-color: var(--clove-600); background: var(--clove-700); color: var(--text-on-dark); }
 .hubspot-form--newsletter .quote-embed__fallback a { display: inline; color: var(--white); }
+
+/* The site's fonts and input corners in place of the form editor's web-safe
+   ones. HubSpot's own variables, so they reach every step. */
+.hubspot-form .hs-form-html {
+  --hsf-global__font-family: var(--font-sans);
+  --hsf-heading__font-family: var(--font-display);
+  --hsf-field-input__border-radius: var(--radius-md);
+  --hsf-field-textarea__border-radius: var(--radius-md);
+  --hsf-field-textarea__border-width: 1px;
+}
