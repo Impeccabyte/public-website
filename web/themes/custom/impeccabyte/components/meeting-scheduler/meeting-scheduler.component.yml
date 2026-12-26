@@ -1,0 +1,15 @@
+name: Meeting scheduler
+description: 'The HubSpot scheduling page inside a page, with a loading skeleton and an email address to use instead.'
+# Props, all optional unless the template needs them.
+#   id: Section id
+#   url: Address of the HubSpot scheduling page, with embed=true
+#   email: Contact email for anyone who cannot book here
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once
+  js:
+    meeting-scheduler.js: {}
+    # HubSpot's loader. It finds .meetings-iframe-container elements and adds
+    # an iframe with the scheduling page to each.
+    'https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js': { type: external }

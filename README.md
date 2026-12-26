@@ -67,6 +67,16 @@ The Get a quote page and the statement review on Pricing show the HubSpot quote 
 
 Every page outside the admin also loads the HubSpot tracking code for the same account, so HubSpot records visits and ties them to the people who fill in its forms. "Load the HubSpot tracking code" in the same settings turns it off.
 
+After a form is sent, HubSpot redirects to a thank-you page. That redirect is set on the form in HubSpot, not here:
+
+| Page | For |
+| --- | --- |
+| `/get-a-quote/thank-you` | The quote form, on Get a quote and Pricing. Has the scheduler. |
+| `/industries/specialty/pre-qualify/thank-you` | Specialty answers that can book a meeting right away. Has the scheduler. |
+| `/industries/specialty/pre-qualify/received` | Specialty answers that need a review first. No scheduler. |
+
+The scheduler is the "Meeting scheduler" page section. Its address is the "HubSpot scheduler address" in the same settings, so it changes in one place. The three pages have "Hide from search engines" ticked, which adds noindex and keeps them out of the sitemap.
+
 Every form saves its submissions in Drupal (`/admin/structure/webform`). Each also has an Intercom handler and an Apollo placeholder, both off.
 
 To turn Intercom on, put the access token in `.env` as `INTERCOM_ACCESS_TOKEN` and recreate the container, or add this to `web/sites/default/settings.local.php` inside the container:

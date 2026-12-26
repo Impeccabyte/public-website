@@ -1,0 +1,19 @@
+{#
+  HubSpot's script adds its iframe to the meetings-iframe-container element.
+  The skeleton sits beside that element. meeting-scheduler.js hides it once the
+  calendar answers, makes room for tall steps, and closes the space if the
+  calendar has not answered after 15 seconds. The email line is
+  always there, so it covers a blocked calendar too.
+#}
+<section{{ attributes.addClass(['section', 'section--flush-top', 'meeting-scheduler']) }} id="{{ id }}" aria-label="{{ 'Pick a time to meet'|t }}">
+  <div class="section__inner meeting-scheduler__inner">
+    {% if url %}
+      <div class="meeting-scheduler__frame" data-meeting-scheduler aria-busy="true">
+        <div class="meeting-scheduler__skeleton" aria-hidden="true"></div>
+        <p class="visually-hidden" role="status">{{ 'Loading the calendar.'|t }}</p>
+        <div class="meetings-iframe-container" data-src="{{ url }}" data-title="{{ 'Pick a time to meet with Impeccabyte'|t }}"></div>
+      </div>
+    {% endif %}
+    <p class="meeting-scheduler__email">{{ "Can't find a time? Email"|t }} <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+  </div>
+</section>

@@ -44,7 +44,8 @@ function impeccabyte_site_form_views_exposed_form_alter(array &$form, \Drupal\Co
  * Implements hook_metatags_alter().
  *
  * A page's "Search title" field, when set, becomes the browser-tab title
- * (scripts/setup/88-search-title.php). A webform page (such as /get-a-quote)
+ * (scripts/setup/88-search-title.php), and "Hide from search engines" adds
+ * noindex (scripts/setup/90-meeting-scheduler.php). A webform page (such as /get-a-quote)
  * has no node to carry a search description, so it comes from the form's own
  * "impeccabyte_site" setting.
  */
@@ -52,6 +53,9 @@ function impeccabyte_site_metatags_alter(array &$metatags, array &$context) {
   $entity = $context['entity'] ?? NULL;
   if ($entity instanceof \Drupal\node\NodeInterface && $entity->hasField('field_search_title') && ($title = trim((string) $entity->get('field_search_title')->value)) !== '') {
     $metatags['title'] = $title;
+  }
+  if ($entity instanceof \Drupal\node\NodeInterface && $entity->hasField('field_hide_from_search') && $entity->get('field_hide_from_search')->value) {
+    $metatags['robots'] = 'noindex';
   }
   impeccabyte_site_share_image($metatags);
   if (\Drupal::routeMatch()->getRouteName() !== 'entity.webform.canonical') {
@@ -61,6 +65,21 @@ function impeccabyte_site_metatags_alter(array &$metatags, array &$context) {
   if ($webform instanceof \Drupal\webform\WebformInterface && ($description = $webform->getThirdPartySetting('impeccabyte_site', 'meta_description'))) {
     $metatags['description'] = $description;
     $metatags['og_description'] = $description;
+  }
+}
+
+/**
+ * Implements hook_simple_sitemap_links_alter().
+ *
+ * Pages marked "Hide from search engines" stay out of the XML sitemap.
+ */
+function impeccabyte_site_simple_sitemap_links_alter(array &$links, $sitemap) {
+  $hidden = \Drupal::entityQuery('node')->accessCheck(FALSE)->condition('field_hide_from_search', 1)->execute();
+  foreach ($links as $key => $link) {
+    $info = $link['meta']['entity_info'] ?? [];
+    if (($info['entity_type'] ?? '') === 'node' && in_array($info['id'] ?? NULL, $hidden)) {
+      unset($links[$key]);
+    }
   }
 }
 

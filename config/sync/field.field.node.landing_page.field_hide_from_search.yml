@@ -1,0 +1,21 @@
+uuid: 5b500bbc-11d7-4fb2-8896-7b4471d408a6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hide_from_search
+    - node.type.landing_page
+id: node.landing_page.field_hide_from_search
+field_name: field_hide_from_search
+entity_type: node
+bundle: landing_page
+label: 'Hide from search engines'
+description: 'Asks search engines not to list this page and leaves it out of the sitemap. For pages people should only reach from a form or a link, such as a thank-you page.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

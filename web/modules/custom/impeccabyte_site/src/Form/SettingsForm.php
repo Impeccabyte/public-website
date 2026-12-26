@@ -110,6 +110,12 @@ class SettingsForm extends ConfigFormBase {
       '#description' => $this->t('Used on the specialty industry pages and the pre-qualification page, in place of the app form. The data-form-id value in the HubSpot embed code. Leave empty to use the app form.'),
       '#default_value' => $config->get('hubspot_specialty_form_id'),
     ];
+    $form['quote_form']['hubspot_scheduler_url'] = [
+      '#type' => 'url',
+      '#title' => $this->t('HubSpot scheduler address'),
+      '#description' => $this->t('The scheduling page shown by every "Meeting scheduler" section. The data-src value in the HubSpot embed code, up to the question mark. Leave empty to show only the contact email there.'),
+      '#default_value' => $config->get('hubspot_scheduler_url'),
+    ];
     $form['quote_form']['hubspot_portal_id'] = [
       '#type' => 'textfield',
       '#title' => $this->t('HubSpot account ID'),
@@ -159,6 +165,10 @@ class SettingsForm extends ConfigFormBase {
     if (!preg_match('/^[a-z0-9]*$/', trim((string) $form_state->getValue('hubspot_region')))) {
       $form_state->setErrorByName('hubspot_region', $this->t('The HubSpot region is lower-case letters and numbers, such as na2.'));
     }
+    $scheduler = trim((string) $form_state->getValue('hubspot_scheduler_url'));
+    if ($scheduler !== '' && !str_starts_with($scheduler, 'https://')) {
+      $form_state->setErrorByName('hubspot_scheduler_url', $this->t('The HubSpot scheduler address starts with https://.'));
+    }
   }
 
   /**
@@ -176,7 +186,7 @@ class SettingsForm extends ConfigFormBase {
     $config->set('quote_form_id', trim((string) $form_state->getValue('quote_form_id')));
     $config->set('specialty_form_id', trim((string) $form_state->getValue('specialty_form_id')));
     $config->set('hubspot_tracking', (bool) $form_state->getValue('hubspot_tracking'));
-    foreach (['hubspot_quote_form_id', 'hubspot_newsletter_form_id', 'hubspot_specialty_form_id', 'hubspot_portal_id', 'hubspot_region'] as $key) {
+    foreach (['hubspot_quote_form_id', 'hubspot_newsletter_form_id', 'hubspot_specialty_form_id', 'hubspot_scheduler_url', 'hubspot_portal_id', 'hubspot_region'] as $key) {
       $config->set($key, trim((string) $form_state->getValue($key)));
     }
     $cities = array_map('trim', preg_split('/\R/', (string) $form_state->getValue('service_area')));

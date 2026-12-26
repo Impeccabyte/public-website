@@ -402,6 +402,14 @@ function impeccabyte_preprocess_paragraph(array &$variables) {
       $data['email'] = \Drupal::config('impeccabyte_site.settings')->get('email');
       break;
 
+    case 'meeting_scheduler':
+      // One address for every scheduler, from the site settings.
+      $settings = \Drupal::config('impeccabyte_site.settings');
+      $url = (string) $settings->get('hubspot_scheduler_url');
+      $data['url'] = str_starts_with($url, 'https://') ? strtok($url, '?#') . '?embed=true' : '';
+      $data['email'] = $settings->get('email');
+      break;
+
     case 'webform_embed':
       $data['form'] = $data['webform'] ? ['#type' => 'webform', '#webform' => $data['webform']] : NULL;
       // Forms from HubSpot or the Impeccabyte app replace the Drupal ones:

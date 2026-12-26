@@ -56,6 +56,9 @@ impeccabyte_site.settings:
     hubspot_specialty_form_id:
       type: string
       label: 'HubSpot specialty pre-qualification form ID'
+    hubspot_scheduler_url:
+      type: uri
+      label: 'HubSpot scheduler address'
     hubspot_tracking:
       type: boolean
       label: 'Load the HubSpot tracking code'
