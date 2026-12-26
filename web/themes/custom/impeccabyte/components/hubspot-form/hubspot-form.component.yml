@@ -1,5 +1,5 @@
 name: HubSpot form
-description: 'A HubSpot form (quote or newsletter), with a loading skeleton and a fallback if it never loads.'
+description: 'A HubSpot form (quote, specialty pre-qualification or newsletter), with a loading skeleton and a fallback if it never loads.'
 # Props:
 #   portal_id: HubSpot account (portal) ID
 #   region: HubSpot data region, such as na2

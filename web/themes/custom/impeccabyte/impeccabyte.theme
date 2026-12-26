@@ -135,7 +135,7 @@ function impeccabyte_preprocess_page(array &$variables) {
   if (str_starts_with((string) $route->getRouteName(), 'view.') || in_array($route->getRouteName(), ['impeccabyte_compare.page'], TRUE)) {
     $own_title = TRUE;
   }
-  if ($route->getRouteName() === 'entity.webform.canonical' && ($webform = $route->getParameter('webform')) && in_array($webform->id(), ['get_a_quote'], TRUE)) {
+  if ($route->getRouteName() === 'entity.webform.canonical' && ($webform = $route->getParameter('webform')) && in_array($webform->id(), ['get_a_quote', 'specialty_prequal'], TRUE)) {
     $own_title = TRUE;
   }
   // The quote form sits in its own layout with a reassurance sidebar.
@@ -157,6 +157,22 @@ function impeccabyte_preprocess_page(array &$variables) {
       // No customer quote until a real, approved one is supplied (the
       // example was removed on 2026-11-23). Add one as 'quote' => ['text' =>
       // ..., 'source' => ...].
+    ];
+  }
+  // The specialty pre-qualification page, reached from the Specialty hub,
+  // takes the same layout.
+  if ($route->getRouteName() === 'entity.webform.canonical' && ($webform = $route->getParameter('webform')) && $webform->id() === 'specialty_prequal') {
+    $variables['quote_page'] = [
+      'eyebrow' => t('Specialty pre-qualification'),
+      'heading' => t('Tell us about your business first.'),
+      'accent_word' => t('first'),
+      'intro' => t('A few questions help us see what underwriting will ask for. We review your website before we send an application in.'),
+      'points' => [
+        ['icon' => 'message-circle', 'title' => t('Reply within one business day'), 'body' => t('From a local specialist, after we review your website.')],
+        ['icon' => 'file-check', 'title' => t('Not an application'), 'body' => t('Sending this form is not an application and not an approval.')],
+        ['icon' => 'shield-check', 'title' => t('Maverick and its sponsor banks decide'), 'body' => t('We help you apply with the right paperwork. We never sell your information.')],
+      ],
+      'embed' => _impeccabyte_quote_embed('specialty_form_id'),
     ];
   }
   $variables['fallback_title'] = NULL;
@@ -388,7 +404,7 @@ function impeccabyte_preprocess_paragraph(array &$variables) {
 
     case 'webform_embed':
       $data['form'] = $data['webform'] ? ['#type' => 'webform', '#webform' => $data['webform']] : NULL;
-      // Forms from the Impeccabyte app replace the Drupal ones (2026-11-23):
+      // Forms from HubSpot or the Impeccabyte app replace the Drupal ones:
       // the quote form for quote and statement requests, and the specialty
       // prequalification form on specialty industry pages.
       $app_forms = ['get_a_quote' => 'quote_form_id', 'statement_review' => 'quote_form_id', 'specialty_prequal' => 'specialty_form_id'];
@@ -794,7 +810,7 @@ function _impeccabyte_bundle_item_icon($node, string $title): string {
 }
 
 /**
- * The quote form from HubSpot or a form from the Impeccabyte app, or NULL
+ * A form from HubSpot or, failing that, from the Impeccabyte app, or NULL
  * when it is not set up.
  *
  * $setting names the site setting that holds the form ID: quote_form_id
@@ -804,9 +820,14 @@ function _impeccabyte_bundle_item_icon($node, string $title): string {
  */
 function _impeccabyte_quote_embed(string $setting = 'quote_form_id'): ?array {
   $config = \Drupal::config('impeccabyte_site.settings');
-  // The quote form comes from HubSpot when one is set (2026-12-24).
-  if ($setting === 'quote_form_id' && ($hubspot = _impeccabyte_hubspot_form((string) $config->get('hubspot_quote_form_id')))) {
-    return $hubspot;
+  // HubSpot's forms come first when they are set (the quote form since
+  // 2026-12-24, specialty pre-qualification since 2026-12-26).
+  $hubspot = [
+    'quote_form_id' => ['hubspot_quote_form_id', t('Quote request form')],
+    'specialty_form_id' => ['hubspot_specialty_form_id', t('Specialty pre-qualification form')],
+  ][$setting] ?? NULL;
+  if ($hubspot && ($form = _impeccabyte_hubspot_form((string) $config->get($hubspot[0]), ['title' => $hubspot[1]]))) {
+    return $form;
   }
   $id = (string) $config->get($setting);
   $base = rtrim((string) $config->get('forms_base_url'), '/');

@@ -53,6 +53,9 @@ impeccabyte_site.settings:
     hubspot_newsletter_form_id:
       type: string
       label: 'HubSpot newsletter form ID'
+    hubspot_specialty_form_id:
+      type: string
+      label: 'HubSpot specialty pre-qualification form ID'
     hubspot_tracking:
       type: boolean
       label: 'Load the HubSpot tracking code'
