@@ -17,7 +17,7 @@ Official logo files for the hardware and gateway brands in the Home logo strip, 
 | `biller-genie.svg` | billergenie.com, one-color logo, trimmed (fetched 2026-12-26) |
 | `korona-pos.png` | koronapos.com, trimmed (fetched 2026-12-26) |
 | `wordpress.svg` | Wikimedia Commons, "WordPress Logotype Standard.svg", trimmed (fetched 2026-12-26) |
-| `chargezoom.svg` | chargezoom.com, one-color logo, trimmed (fetched 2026-12-26) |
+| `chargezoom-logo.svg` | chargezoom.com, one-color logo, trimmed, without its unneeded inner mask (fetched 2026-12-26) |
 | `authvia.png` | authvia.com, header logo, trimmed (fetched 2026-12-26) |
 
 The gateways (Authorize.Net, NMI, PayTrace, Slim CD, SwipeSimple, iPOSPays) are the ones Maverick lists as core in its knowledge base; see `docs/maverick-offerings.md`, section 5. USAePay (owned by NMI) and Datacap (Certek Artisan POS only) have no logo of their own here.

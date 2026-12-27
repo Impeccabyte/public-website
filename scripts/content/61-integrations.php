@@ -41,8 +41,8 @@ $logos = [
   'WooCommerce' => ['woocommerce.svg', 184, 48],
   'BigCommerce' => ['bigcommerce.svg', 132, 30],
   'Magento' => ['magento.svg', 179, 60],
-  'QuickBooks' => ['quickbooks.svg', 270, 69],
-  'Xero' => ['xero.svg', 208, 208],
+  'QuickBooks' => ['quickbooks-cutout.svg', 270, 69],
+  'Xero' => ['xero-cutout.svg', 208, 208],
 ];
 $file_system = \Drupal::service('file_system');
 $directory = 'public://integration-logos';

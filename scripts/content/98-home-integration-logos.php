@@ -35,7 +35,7 @@ $logos = [
   'Integration logo: Xero',
   ['WordPress', 'wordpress.svg', 1663, 339],
   'Gateway logo: accept.blue',
-  ['Chargezoom', 'chargezoom.svg', 250, 33],
+  ['Chargezoom', 'chargezoom-logo.svg', 250, 33],
   'Integration logo: BigCommerce',
   ['Authvia', 'authvia.png', 474, 90],
 ];
