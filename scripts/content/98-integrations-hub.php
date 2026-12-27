@@ -86,6 +86,7 @@ $directory = [
     'anchor' => 'pos',
     'eyebrow' => 'POS and payment apps',
     'heading' => 'At the counter and on the go',
+    'intro' => 'Names and logos on this page belong to their owners.',
     'items' => array_merge($cards('pos'), [$ask('Card terminals', 'Dejavoo, PAX, Valor and more, for counters that just need a terminal.', '/hardware', 'See all hardware', 'credit-card')]),
   ]],
 ];
