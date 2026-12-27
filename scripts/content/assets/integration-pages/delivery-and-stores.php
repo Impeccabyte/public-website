@@ -79,13 +79,13 @@ return [
     'eyebrow' => 'Delivery apps',
     'heading' => 'Uber Eats, run from your Clover.',
     'accent' => 'run',
-    'intro' => "Once Uber Eats is connected, your Clover becomes the place you manage it. Orders come to your POS, and your Clover inventory becomes your Uber Eats menu. That's handy, as long as your Clover menu is ready for customers to see.",
+    'intro' => "Once Uber Eats is connected, your Clover becomes the place you manage it. Orders come to your POS, and your menu comes from your Clover items. That's handy, as long as those items are ready for customers to see.",
     'link2' => ['/integrations/clover', 'See Clover'],
     'sections' => [
       ['callout', [
         'callout_variant' => 'warning',
-        'title' => 'Your Clover menu replaces your Uber Eats menu',
-        'text' => ib_html('<p>If you already sell on Uber Eats, connecting swaps the menu you built there for the one in Clover. Item names, descriptions and prices all come from Clover from then on, so tidy up first.</p>'),
+        'title' => 'Save your current Uber Eats menu first',
+        'text' => ib_html('<p>If you already sell on Uber Eats, connecting can replace the menu you built there with your Clover items. Keep a copy, and tidy up your Clover menu before you connect.</p>'),
       ]],
       ['steps', [
         'eyebrow' => 'Before you connect',
@@ -107,7 +107,7 @@ return [
         ],
       ]],
       $faqs('Uber Eats and Clover questions', [
-        ['I already sell on Uber Eats. Can I connect my store?', "Yes. You connect an existing store or sign up for a new one from the Clover Dashboard. Save a copy of your current Uber Eats menu first, because Clover's menu takes its place."],
+        ['I already sell on Uber Eats. Can I connect my store?', "Yes. You connect an existing store or sign up for a new one from the Clover Dashboard. Save a copy of your current Uber Eats menu first, in case your Clover items take its place."],
         ['Can I use DoorDash and Grubhub too?', 'Yes. All three connect to Clover on its restaurant plans, so you can run them side by side. See <a href="/integrations/doordash">DoorDash</a> and <a href="/integrations/grubhub">Grubhub</a>.'],
         ["I don't use Clover. What can I do?", "Tell us which POS you have. We'll check whether it connects to Uber Eats, and we'll tell you if switching isn't worth it."],
         ['What does Uber Eats charge?', 'Uber Eats sets its own fees for restaurants, separate from your card processing. Check your agreement with them for the current terms.'],
@@ -140,8 +140,8 @@ return [
       ]],
       ['callout', [
         'callout_variant' => 'warning',
-        'title' => 'Alcohol comes off the menu',
-        'text' => ib_html("<p>Beer, wine and cocktails are left out of a Grubhub menu that's connected to Clover. If alcohol is a real part of your delivery sales, factor that in before you switch.</p>"),
+        'title' => 'Do you sell alcohol?',
+        'text' => ib_html("<p>Check with Grubhub before you connect. Beer, wine and cocktails may be left out of a menu that comes from Clover, which matters if they're a real part of your delivery sales.</p>"),
       ]],
       ['comparison_table', [
         'eyebrow' => 'Compare',
@@ -150,7 +150,7 @@ return [
         'items' => [
           $row('Orders on your Clover', 'Yes', 'Yes', 'Yes'),
           $row('Where the menu comes from', 'Your Clover online menu', 'Your Clover inventory', 'Your Clover items'),
-          $row('Watch for', 'One menu only, no timed menus', 'Clover replaces the menu you built there', 'No alcohol on the connected menu'),
+          $row('Watch for', 'One menu only, no timed menus', 'Clover items can replace the menu you built there', 'Ask about alcohol before you connect'),
         ],
       ]],
       $faqs('Grubhub and Clover questions', [

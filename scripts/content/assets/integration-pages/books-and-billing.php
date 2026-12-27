@@ -103,7 +103,7 @@ return [
       ]],
       $faqs('Xero payment questions', [
         ['How fast does Xero update after a payment?', 'Biller Genie describes the sync as real time. A paid invoice is marked paid in Xero without you touching it.'],
-        ['Is there another option for Xero?', "Our partner material lists Chargezoom as working with Xero, but its website doesn't mention Xero today. We'd confirm that with them before we recommend it."],
+        ['Is there another option for Xero?', "Possibly Chargezoom. Its website doesn't mention Xero today, so we'd check with them before we recommend it."],
         ['Can customers pay by bank transfer?', 'Yes. Biller Genie takes ACH as well as cards, if ACH is set up on your account.'],
         ['Should I move to QuickBooks for this?', "Not for this alone. Changing accounting software is a big job. If you're already thinking about it, the table above is one more thing to weigh."],
       ]),
