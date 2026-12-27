@@ -30,6 +30,21 @@
    asked for reduced motion. */
 .logo-strip--scroll .logo-strip__viewport { flex: 1 1 0; min-width: 0; }
 .logo-strip--scroll .logo-strip__clone { display: none; }
+/* Standing still: the intro above, so the wrapped rows get the full width. */
+.logo-strip--scroll:not(.is-playing) .logo-strip__intro,
+.logo-strip--scroll:not(.is-playing) .logo-strip__viewport { flex-basis: 100%; text-align: center; }
+/* About to scroll: hold one row until logo-strip.js starts, so the page
+   below does not jump. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .logo-strip--scroll:not(.is-playing) .logo-strip__viewport { overflow: hidden; }
+  .logo-strip--scroll:not(.is-playing) .logo-strip__track { flex-wrap: nowrap; justify-content: flex-start; }
+  .logo-strip--scroll:not(.is-playing) .logo-strip__track > li { flex: none; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
+  .logo-strip--scroll:not(.is-playing) .logo-strip__inner { flex-wrap: nowrap; }
+  .logo-strip--scroll:not(.is-playing) .logo-strip__intro { flex-basis: auto; }
+  .logo-strip--scroll:not(.is-playing) .logo-strip__viewport { flex-basis: 0; }
+}
 .logo-strip--scroll.is-playing .logo-strip__inner { flex-wrap: nowrap; justify-content: flex-start; }
 .logo-strip--scroll.is-playing .logo-strip__viewport {
   overflow: hidden;
