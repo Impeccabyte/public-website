@@ -5,3 +5,5 @@
 .feature-grid--three .feature-grid__grid { --_min: 220px; }
 /* A long list of link-only cards (no body), such as industries: four across. */
 .feature-grid--links .feature-grid__grid { --_min: 240px; --_gap: var(--space-4); }
+/* A directory: several grids of brand cards in a row, closer together. */
+.feature-grid--logos + .feature-grid--logos { padding-top: 0; }

@@ -64,7 +64,7 @@ $sections = [
     'items' => array_values(array_filter([
       ($online = $node_ref('/solutions/online')) ? ['_type' => 'bundle_item', 'label' => 'Invoicing', 'reference' => $online, 'note' => 'Invoices, payment links and a virtual terminal', 'quantity' => 1] : NULL,
       ($recurring = $node_ref('/solutions/recurring-billing')) ? ['_type' => 'bundle_item', 'label' => 'Retainers', 'reference' => $recurring, 'note' => 'Monthly retainers that charge on schedule', 'quantity' => 1] : NULL,
-      ($integrations = $node_ref('/solutions/integrations')) ? ['_type' => 'bundle_item', 'label' => 'Bookkeeping', 'reference' => $integrations, 'note' => 'Payments synced to your accounting software', 'quantity' => 1] : NULL,
+      ($integrations = $node_ref('/integrations')) ? ['_type' => 'bundle_item', 'label' => 'Bookkeeping', 'reference' => $integrations, 'note' => 'Payments synced to your accounting software', 'quantity' => 1] : NULL,
     ])),
     'addons' => ['ACH payments', 'card on file'],
     'note' => 'Processing, gateway and any app fees are quoted separately.',
@@ -80,7 +80,7 @@ $sections = [
       'A card or bank account saved, with permission, for retainers',
       'Payments and fees synced to your accounting software',
     ],
-    'link' => ib_link('/solutions/integrations', 'See integrations'),
+    'link' => ib_link('/integrations', 'See integrations'),
     'media_label' => 'two partners reviewing billing together at a small firm',
   ]],
   ['card_grid', [

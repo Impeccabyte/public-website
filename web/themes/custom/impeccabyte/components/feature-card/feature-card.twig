@@ -2,7 +2,12 @@
 {% set has_media = media.url or media_label %}
 <{{ el }}{{ attributes.addClass(['feature-card', 'card', has_media ? 'feature-card--media' : 'card--pad-md', highlight ? 'card--tone-brand', link.url ? 'card--interactive']) }}{% if link.url %} href="{{ link.url }}"{% endif %}>
   {% if has_media %}<div class="feature-card__media">{{ include('impeccabyte:photo', {image: media, label: media_label}, with_context = false) }}</div><div class="feature-card__content">{% endif %}
-  {% if icon and not has_media %}<span class="feature-card__icon">{{ include('impeccabyte:icon', {name: icon, size: 24}, with_context = false) }}</span>{% endif %}
+  {% if logo.url %}
+    {# Drawn as a mask in one ink tone, sized so wide and tall logos carry the
+       same weight. The title below names the brand, so this is decoration. #}
+    {% set ratio = (logo.width and logo.height) ? logo.width / logo.height : 3 %}
+    <span class="feature-card__logo" aria-hidden="true"><span style="--_logo: url('{{ logo.url }}'); --_ratio: {{ ratio|round(3) }}; --_height: {{ min(48, ((3400 / ratio) ** 0.5)|round) }}px;"></span></span>
+  {% elseif icon and not has_media %}<span class="feature-card__icon">{{ include('impeccabyte:icon', {name: icon, size: 24}, with_context = false) }}</span>{% endif %}
   <{{ 'h' ~ heading_level|default(3) }} class="feature-card__title">{{ title }}</{{ 'h' ~ heading_level|default(3) }}>
   {% if body %}<span class="feature-card__body">{{ body }}</span>{% endif %}
   {% if note %}<span class="feature-card__note">{{ note }}</span>{% endif %}

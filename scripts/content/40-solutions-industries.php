@@ -109,7 +109,7 @@ $solutions = [
   ['Recurring Billing', 'recurring-billing', 'Accept Payments', 'repeat', 'Subscriptions, invoices and card updater', 'Bill customers on a schedule.', 'schedule', "Recurring billing and invoices that update expired cards for you, so payments don't quietly stop."],
   ['Interchange Plus', 'interchange-plus', 'Lower Your Costs', 'chart-line', 'Pass-through pricing with one clear markup', 'Pay the real cost, plus one clear markup.', 'clear', "You pay the card network's actual cost, plus one small markup we show in writing."],
   ['Chargeback Protection', 'chargeback-protection', 'Lower Your Costs', 'shield-check', 'Alerts and dispute help before losses stack up', 'Catch disputes before they cost you.', 'before', 'Alerts and dispute help before losses stack up.'],
-  ['Integrations', 'integrations', 'Run Your Business', 'plug', 'Connect invoicing, accounting and your POS', 'Payments that talk to your other tools.', 'talk', 'Connect invoicing, accounting and your POS.'],
+  // Integrations lives at /integrations and is built by 61-integrations.php.
   ['Funding', 'funding', 'Run Your Business', 'zap', 'How and when deposits reach your bank', 'Know when your money arrives.', 'when', 'We set up your deposits and show you how batching works. Funding cutoffs vary by processor.'],
 ];
 foreach ($solutions as [$title, $slug, $category, $icon, $short, $headline, $accent, $lead]) {

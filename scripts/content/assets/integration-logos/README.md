@@ -7,7 +7,7 @@ Logo files for the platforms on the Integrations page, fetched on 2026-11-19. Th
 | `doordash.svg` | Wikimedia Commons, "DoorDash Logo.svg"; a viewBox was added so it scales |
 | `uber-eats.svg` | Wikimedia Commons, "Uber Eats 2020 logo.svg" |
 | `grubhub.svg` | Wikimedia Commons, "Grubhub 2025 logo.svg" |
-| `shopify.svg` | Wikimedia Commons, "Shopify logo 2018.svg" |
+| `shopify-cutout.svg` | shopify.com brand assets page, "monotone black" (same file as in `partner-logos`; its "S" is a real cut-out) |
 | `woocommerce.svg` | Wikimedia Commons, "WooCommerce2025 logo.svg" (the current "Woo" mark) |
 | `bigcommerce.svg` | Wikimedia Commons, "Bc-logo-dark.svg" |
 | `magento.svg` | Wikimedia Commons, "Magento Logo.svg" ("Magento, An Adobe Company") |

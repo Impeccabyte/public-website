@@ -87,7 +87,7 @@ $sections = [
       'Adjust tips before the batch closes, with no paper slips',
       'Clover devices keep taking payments offline for a period if the internet drops',
     ],
-    'link' => ib_link('/solutions/integrations', 'See integrations'),
+    'link' => ib_link('/integrations', 'See integrations'),
     'media_label' => 'a busy kitchen pass with a kitchen display',
   ]),
   ib_paragraph('card_grid', [
