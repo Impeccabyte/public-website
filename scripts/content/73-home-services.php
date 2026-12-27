@@ -69,7 +69,7 @@ $sections = [
     'items' => array_values(array_filter([
       ($go = $node_ref('/hardware/clover-go')) ? ['_type' => 'bundle_item', 'label' => 'In each truck', 'reference' => $go, 'note' => 'One reader per tech, paired with their phone', 'quantity' => 3] : NULL,
       ($online = $solution('/solutions/online')) ? ['_type' => 'bundle_item', 'label' => 'Invoices', 'reference' => $online, 'note' => 'Payment links and invoices by text or email', 'quantity' => 1] : NULL,
-      ($integrations = $solution('/solutions/integrations')) ? ['_type' => 'bundle_item', 'label' => 'Bookkeeping', 'reference' => $integrations, 'note' => 'Payments synced to your accounting software', 'quantity' => 1] : NULL,
+      ($integrations = $solution('/integrations')) ? ['_type' => 'bundle_item', 'label' => 'Bookkeeping', 'reference' => $integrations, 'note' => 'Payments synced to your accounting software', 'quantity' => 1] : NULL,
     ])),
     'addons' => ['ACH payments', 'service plans'],
     'note' => 'Processing, gateway and any app fees are quoted separately.',
@@ -85,7 +85,7 @@ $sections = [
       'Save a card on file, with the customer\'s permission, for repeat visits',
       'Every payment lands in the same reports, by tech and by job',
     ],
-    'link' => ib_link('/solutions/integrations', 'See integrations'),
+    'link' => ib_link('/integrations', 'See integrations'),
     'media_label' => 'a technician sending an invoice from the van',
   ]],
   ['card_grid', [

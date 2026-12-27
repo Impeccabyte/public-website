@@ -54,13 +54,21 @@ Added 2026-11-23. Clover supports a cash discount, not dual pricing, so the Clov
 - **Ratio.** The callout promises "we'll reach out if it starts to rise." Keep only if someone will watch each merchant's ratio.
 - **Not shown.** Third-party alert services that integrate with Maverick (Chargeback.io, Chargeflow and others). Add if Impeccabyte offers them.
 
-## Integrations (`/solutions/integrations`)
+## Integrations (`/integrations`)
 
-Rewritten on 2026-11-22 to name only what Maverick's knowledge base supports (see `docs/maverick-offerings.md`, section 11).
+Moved from `/solutions/integrations` on 2026-12-26, with a redirect. It is now a directory with one page per integration under it. Facts and sources are in `scripts/content/assets/integration-pages/README.md`.
 
-- **Delivery apps.** "On Clover's restaurant plans, DoorDash, Uber Eats and Grubhub connect straight to your POS." Confirm which Clover plan you would sell for it.
-- **Shopify.** Through OpenPath or Checkout Champ. "Shopify may charge an extra fee on sales that don't use Shopify Payments."
-- **Accounting.** QuickBooks, Xero and FreshBooks through Chargezoom, Biller Genie and RECUR360, and QuickBooks Online sync in the Valor and iPOSPays portals.
+- **No page yet: KORONA POS and Slim CD.** KORONA POS is not in Maverick's documents, so confirm a Maverick merchant account can connect to it. Slim CD's own site says too little to fill an honest page. Both cards on the Integrations page say "Ask us".
+- **Brand names and logos.** The integration pages use plain-text names and no logos. The Integrations page and Home show logos; see "Logos" at the top. Intuit asks for a written license, Woo asks for its name in plain text, and Xero limits its logo to partners.
+- **Delivery apps.** They connect to Clover's restaurant plans. Confirm which plan you would sell. The Uber Eats and Grubhub details come from search summaries of Clover's and Grubhub's help pages, which could not be opened directly: read them once before this goes live.
+- **Clover plans.** The Clover page describes six plans by who they are built for. The feature-to-plan matches for Services, Growth Retail and Growth Restaurant are inferred in `docs/maverick-offerings.md`; confirm with Maverick.
+- **Shopify.** Through OpenPath or Checkout Champ. Confirm a hemp, kratom or vape store can use either one before you promise it.
+- **BigCommerce's fee.** BigCommerce charges for orders paid through providers outside its embedded list. Valor, Authorize.Net, NMI and PayTrace were not on that list on 2026-12-26. Check again every few months.
+- **WooCommerce.** The plugin comparison (subscriptions, bank payments) was checked on 2026-12-26. The iPOSPays plugin does not support WooCommerce Subscriptions, and PayTrace's extension is closed to new buyers.
+- **Xero.** Biller Genie does not sync refunds to Xero. Chargezoom's brochure lists Xero and its website does not; ask Chargezoom.
+- **PayTrace.** The Basic and Professional table follows Maverick's gateway list.
+- **Keeping a gateway.** The Authorize.Net, NMI and PayTrace pages say a current gateway account can sometimes stay when the processor changes. Confirm how Maverick handles it for each.
+- **What we say we do.** Setup help, test orders, a check of the Clover menu, a statement review and working with the merchant's developer. Keep only what you will do.
 
 ## Funding (`/solutions/funding`)
 

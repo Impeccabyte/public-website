@@ -1,2 +1,5 @@
 .callout-band__inner { max-width: var(--container-lg); }
 .callout-band .callout__title { font-size: var(--text-lg); }
+/* After a white section the note needs its own space above; otherwise it
+   sits on the white section's edge. */
+.section--white + .callout-band, .hero--compact + .callout-band { padding-top: var(--section-y); }

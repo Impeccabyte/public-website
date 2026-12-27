@@ -105,6 +105,26 @@ The other industry and solution pages follow the same pattern.
 
 **Applied 2026-11-23.** Each page has a "Search title" field, editable in the page's admin form (`scripts/content/98-search-titles.php` set the first ones). Device pages use the pattern "[Device]: price, specs and setup | Impeccabyte", and the hardware catalog uses "Credit card machines and POS hardware | Impeccabyte". Headlines are unchanged, and social sharing titles still use the page title.
 
+### Integration pages (2026-12-26)
+
+Each page under `/integrations` answers one search, and links to its closest neighbours, one industry or pricing page and the Integrations page. Titles name the integration first. None uses "Austin" just to add it: these searches aren't local, and repeating the city on every page would look like doorway pages. There are no search volumes behind this table yet.
+
+| Page | The search it answers |
+|---|---|
+| Integrations | payment integrations, pos integrations |
+| DoorDash, Uber Eats, Grubhub | [app] clover integration, connect [app] to clover |
+| Shopify | use own merchant account with shopify, shopify third party payment provider |
+| WooCommerce | woocommerce payment gateway, woocommerce subscriptions gateway |
+| BigCommerce | bigcommerce payment gateway, open payment provider fee |
+| Magento | magento payment extension, adobe commerce payment gateway |
+| WordPress | take payments on wordpress without woocommerce |
+| QuickBooks, Xero | [software] payment integration, credit card payments into [software] |
+| Biller Genie, Chargezoom, Authvia | [brand], [brand] quickbooks, text to pay |
+| Authorize.Net, NMI, accept.blue, PayTrace, iPOSPays | [gateway] payment gateway, change processor and keep [gateway] |
+| Clover, SwipeSimple | clover pos plans, clover apps, swipesimple app |
+
+Pages carry BreadcrumbList and FAQPage markup. They don't mark other companies' products up as our own.
+
 ## New content worth writing (in order)
 
 1. **Texas surcharging and dual pricing rules.** A sourced section or FAQ on the Dual Pricing page. It answers "is surcharging legal in texas", "are debit card surcharges legal in texas" and "dual pricing vs cash discount". Small competitors and a state library page rank today. Keep the existing "not legal advice" line and cite Texas sources.

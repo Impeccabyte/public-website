@@ -2,7 +2,10 @@
 
 /**
  * @file
- * The Integrations solution page, as designed and approved on 2026-11-19.
+ * The Integrations page, as designed and approved on 2026-11-19. It moved from
+ * /solutions/integrations to /integrations on 2026-12-26
+ * (08-integrations-address.php), and 98-integrations-hub.php then turns its
+ * three logo rows into a directory of the pages under it.
  *
  * Every platform named has a source; see
  * scripts/content/assets/integration-logos/README.md and
@@ -13,7 +16,7 @@
  * prices.
  *
  * Safe to re-run. A new site gets the page; a site that still has the short
- * "more detail is on the way" page at /solutions/integrations has its
+ * "more detail is on the way" page at /integrations has its
  * sections replaced; a page edited since is left alone. Run it with
  *   ./scripts/drush php:script scripts/content/61-integrations.php
  */
@@ -25,7 +28,7 @@ use Drupal\media\Entity\Media;
 
 require_once dirname(__DIR__) . '/setup/_helpers.php';
 
-$path = '/solutions/integrations';
+$path = '/integrations';
 $faq = fn(string $question, string $answer) => ['_type' => 'faq_item', 'question' => $question, 'answer' => ib_html('<p>' . $answer . '</p>')];
 $step = fn(string $title, string $body) => ['_type' => 'step', 'title' => $title, 'body' => $body];
 $jump = fn(string $icon, string $title, string $body, string $anchor, string $label) => ['_type' => 'feature_card', 'icon' => $icon, 'title' => $title, 'body' => $body, 'link' => ib_link($path . '#' . $anchor, $label)];

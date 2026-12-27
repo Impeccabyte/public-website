@@ -57,7 +57,7 @@ $sections = [
     'items' => [
       $setup('At the counter', 'A countertop terminal that is ready for dual pricing and quick with tap, chip and phone wallets.', 'Good for: walk-ins, pickups, parts sales', 'a countertop card terminal on a shop counter', 'See countertop terminals', $catalog('Countertop Terminal')),
       $setup('By text', 'Send the approval and a payment link by text, so the bill is settled before the customer walks in.', 'Good for: pickups, repairs over the phone', 'a customer approving a repair on her phone', 'See online payments', '/solutions/online'),
-      $setup('In your shop software', 'Connect payments to your shop management or accounting software, so invoices close themselves.', 'Good for: busy shops, fleet accounts', 'a service advisor at the front desk computer', 'See integrations', '/solutions/integrations'),
+      $setup('In your shop software', 'Connect payments to your shop management or accounting software, so invoices close themselves.', 'Good for: busy shops, fleet accounts', 'a service advisor at the front desk computer', 'See integrations', '/integrations'),
     ],
   ]],
   ['bundle', [

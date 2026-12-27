@@ -9,6 +9,7 @@ description: 'A card with an icon tile, title, body and a link label. The whole 
 #   link: Link {url, title}
 #   media: Image {url, alt}; with media_label alone a placeholder is drawn
 #   media_label: What the photo should show
+#   logo: Brand logo {url, width, height}, shown in place of the icon
 #   note: Small print under the body
 #   highlight: Brand-tinted card
 #   heading_level: Heading level, 3 by default

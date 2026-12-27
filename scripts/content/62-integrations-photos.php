@@ -56,7 +56,7 @@ foreach ($photos as $key => [$filename, $width, $height, $alt]) {
 // Which photo goes on which setup card, by the card's title.
 $cards = [];
 
-$page = ib_node_by_alias('/solutions/integrations');
+$page = ib_node_by_alias('/integrations');
 $attached = 0;
 if ($page) {
   $attach = function ($paragraph, string $key) use ($media, &$attached): void {

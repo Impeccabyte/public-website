@@ -38,7 +38,7 @@ ib_menu_link('main', 'Dual Pricing', 'internal:/solutions/dual-pricing', ['paren
 ib_menu_link('main', 'Interchange Plus', 'internal:/solutions/interchange-plus', ['parent' => $lower, 'weight' => 1, 'icon' => 'chart-line', 'description' => 'Pass-through pricing with one clear markup']);
 ib_menu_link('main', 'Chargeback Protection', 'internal:/solutions/chargeback-protection', ['parent' => $lower, 'weight' => 2, 'icon' => 'shield-check', 'description' => 'Alerts and dispute help before losses stack up']);
 $run = ib_menu_link('main', 'Run Your Business', 'route:<nolink>', ['parent' => $payments, 'weight' => 2]);
-ib_menu_link('main', 'Integrations', 'internal:/solutions/integrations', ['parent' => $run, 'weight' => 0, 'icon' => 'plug', 'description' => 'Connect invoicing, accounting and your POS']);
+ib_menu_link('main', 'Integrations', 'internal:/integrations', ['parent' => $run, 'weight' => 0, 'icon' => 'plug', 'description' => 'Connect invoicing, accounting and your POS']);
 ib_menu_link('main', 'Funding', 'internal:/solutions/funding', ['parent' => $run, 'weight' => 1, 'icon' => 'zap', 'description' => 'How and when deposits reach your bank']);
 
 $hardware = ib_menu_link('main', 'Hardware', 'route:<nolink>', ['parent' => $payments, 'weight' => 3]);
@@ -84,9 +84,10 @@ foreach ($industry_links as $title => [$path, $icon]) {
   ib_menu_link('main', $title, 'internal:' . $path, ['parent' => $industries, 'weight' => $weight++, 'icon' => $icon]);
 }
 
-ib_menu_link('main', 'Pricing', 'internal:/pricing', ['weight' => 2]);
+ib_menu_link('main', 'Integrations', 'internal:/integrations', ['weight' => 2]);
+ib_menu_link('main', 'Pricing', 'internal:/pricing', ['weight' => 3]);
 
-$resources = ib_menu_link('main', 'Resources', 'internal:/resources', ['weight' => 3]);
+$resources = ib_menu_link('main', 'Resources', 'internal:/resources', ['weight' => 4]);
 ib_menu_link('main', 'All resources', 'internal:/resources', ['parent' => $resources, 'weight' => 0, 'icon' => 'book-open', 'description' => 'Guides and answers in plain English']);
 $resource_types = [
   'Guides' => ['book-open', 'Step-by-step help for common jobs'],
@@ -102,7 +103,7 @@ foreach ($resource_types as $title => [$icon, $description]) {
   ib_menu_link('main', $title, 'internal:/resources' . ($tid ? '?type=' . $tid : ''), ['parent' => $resources, 'weight' => $weight++, 'icon' => $icon, 'description' => $description]);
 }
 
-$company = ib_menu_link('main', 'Company', 'route:<nolink>', ['weight' => 4]);
+$company = ib_menu_link('main', 'Company', 'route:<nolink>', ['weight' => 5]);
 ib_menu_link('main', 'About Us', 'internal:/about', ['parent' => $company, 'weight' => 0, 'icon' => 'users', 'description' => 'A local Austin team']);
 // Opens the quote form, so it says so. The header's "Log in" link covers the
 // merchant app.
@@ -117,6 +118,7 @@ $footer = [
     'On the Go' => 'internal:/solutions/on-the-go',
     'Dual Pricing' => 'internal:/solutions/dual-pricing',
     'Chargeback Protection' => 'internal:/solutions/chargeback-protection',
+    'Integrations' => 'internal:/integrations',
   ],
   'footer-hardware' => [
     'All Devices' => 'internal:/hardware',

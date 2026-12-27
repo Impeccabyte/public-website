@@ -377,6 +377,20 @@ function impeccabyte_preprocess_paragraph(array &$variables) {
       $data['breadcrumb'] = [];
       if (!empty($data['show_breadcrumb'])) {
         $data['breadcrumb'] = _impeccabyte_breadcrumb();
+        if ($markup = _impeccabyte_breadcrumb_jsonld($data['breadcrumb'])) {
+          $variables['#attached']['html_head'][] = [$markup, 'impeccabyte_breadcrumb'];
+        }
+      }
+      break;
+
+    case 'feature_grid':
+      // On an integration card the image is a brand's logo, drawn in the
+      // site's ink like the logo strip, not a photo.
+      foreach ($data['items'] ?? [] as $key => $card) {
+        if (preg_match('#/(integration|partner|gateway)-logos/#', $card['media']['url'] ?? '')) {
+          $data['items'][$key]['logo'] = $card['media'];
+          $data['items'][$key]['media'] = NULL;
+        }
       }
       break;
 
@@ -500,6 +514,11 @@ function _impeccabyte_breadcrumb(): array {
   }
   switch ($node->bundle()) {
     case 'solution':
+      // Integrations has its own place in the menu, outside Payments.
+      if (\Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id()) === '/integrations') {
+        $trail[] = ['title' => t('Home'), 'url' => Url::fromRoute('<front>')->toString()];
+        break;
+      }
       $trail[] = ['title' => t('Payments'), 'url' => ''];
       if ($node->hasField('field_category') && ($category = $node->get('field_category')->entity)) {
         $trail[] = ['title' => $category->label(), 'url' => ''];
@@ -522,14 +541,42 @@ function _impeccabyte_breadcrumb(): array {
 
     default:
       $trail[] = ['title' => t('Home'), 'url' => Url::fromRoute('<front>')->toString()];
-      // Pages under /travel link back to the travel overview.
+      // Pages under /travel and /integrations link back to their overview.
       $alias = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id());
-      if (str_starts_with($alias, '/travel/') && ($overview = ib_theme_node_by_alias('/travel'))) {
-        $trail[] = ['title' => $overview->label(), 'url' => $overview->toUrl()->toString()];
+      foreach (['/travel', '/integrations'] as $parent) {
+        if (str_starts_with($alias, $parent . '/') && ($overview = ib_theme_node_by_alias($parent))) {
+          $trail[] = ['title' => $overview->label(), 'url' => $overview->toUrl()->toString()];
+        }
       }
   }
   $trail[] = ['title' => $node->label(), 'url' => ''];
   return $trail;
+}
+
+/**
+ * Describes a breadcrumb to search engines, as BreadcrumbList JSON-LD.
+ *
+ * Google needs an address for every step but the last, so a trail with a
+ * plain-text step in it (such as Payments) gets no markup.
+ */
+function _impeccabyte_breadcrumb_jsonld(array $trail): ?array {
+  $base = \Drupal::request()->getSchemeAndHttpHost();
+  $steps = [];
+  foreach (array_values($trail) as $index => $step) {
+    $last = $index === count($trail) - 1;
+    if (!$last && !$step['url']) {
+      return NULL;
+    }
+    $steps[] = ['@type' => 'ListItem', 'position' => $index + 1, 'name' => (string) $step['title']] + ($last ? [] : ['item' => $base . $step['url']]);
+  }
+  if (count($steps) < 2) {
+    return NULL;
+  }
+  return [
+    '#tag' => 'script',
+    '#attributes' => ['type' => 'application/ld+json'],
+    '#value' => json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $steps], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+  ];
 }
 
 /**

@@ -95,8 +95,9 @@ function impeccabyte_site_share_image(array &$metatags): void {
     '/pricing' => 'pricing',
     '/hardware/clover-flex' => 'clover-flex',
     '/travel' => 'travel',
+    '/integrations' => 'integrations',
   ];
-  foreach (['dual-pricing', 'chargeback-protection', 'funding', 'in-person', 'integrations', 'interchange-plus', 'on-the-go', 'online', 'recurring-billing'] as $slug) {
+  foreach (['dual-pricing', 'chargeback-protection', 'funding', 'in-person', 'interchange-plus', 'on-the-go', 'online', 'recurring-billing'] as $slug) {
     $images['/solutions/' . $slug] = $slug;
   }
   foreach (['restaurants', 'food-trucks', 'retail', 'salons-and-spas', 'home-services', 'healthcare', 'auto-repair', 'professional-services', 'nonprofits', 'pop-ups-and-markets', 'specialty'] as $slug) {
@@ -106,6 +107,10 @@ function impeccabyte_site_share_image(array &$metatags): void {
     $images['/industries/specialty/' . $slug] = $slug;
   }
   $path = rtrim(\Drupal::request()->getPathInfo(), '/') ?: '/';
+  // Every page under Integrations shares that page's image.
+  if (str_starts_with($path, '/integrations/')) {
+    $images[$path] = 'integrations';
+  }
   $url = \Drupal::request()->getSchemeAndHttpHost() . '/themes/custom/impeccabyte/images/og/' . ($images[$path] ?? 'home') . '.png';
   $metatags['og_image'] = $url;
   $metatags['og_image_secure_url'] = $url;
