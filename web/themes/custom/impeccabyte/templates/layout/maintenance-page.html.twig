@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * What visitors see while maintenance mode is on.
+ *
+ * Every other page answers 503 then, so nothing here links to one. The first
+ * paragraph is the message at /admin/config/development/maintenance.
+ */
+#}
+<div class="maintenance">
+  <header class="maintenance__header">
+    {{ include('impeccabyte:logo', {id: 'logo-rise-maintenance'}, with_context = false) }}
+  </header>
+
+  <main class="maintenance__main" id="main-content" tabindex="-1">
+    <p class="eyebrow">{{ 'Back soon'|t }}</p>
+    <h1 class="maintenance__title">{{ "We're giving our website a"|t }} <em class="accent-word">{{ 'tune-up'|t }}</em>.</h1>
+    <div class="lead maintenance__message">{{ page.content }}</div>
+    <p class="maintenance__about">{{ "We're a local Austin team that sets up card processing, POS hardware and online payments for small businesses and first-time founders."|t }}</p>
+    <div class="maintenance__actions">
+      {{ include('impeccabyte:button', {label: 'Email us'|t, href: 'mailto:' ~ site.email, variant: 'primary', size: 'lg', icon: 'mail', icon_position: 'left'}, with_context = false) }}
+      {% if site.login_url %}{{ include('impeccabyte:button', {label: 'Log in'|t, href: site.login_url, variant: 'secondary', size: 'lg'}, with_context = false) }}{% endif %}
+    </div>
+  </main>
+
+  <footer class="maintenance__footer">
+    <address class="maintenance__contact">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <span>Impeccabyte, {{ site.address_line1 }}, {{ site.address_line2 }}</span>
+    </address>
+    <p>{{ site.disclosure }} {{ 'Impeccabyte is not a bank, payment processor or money transmitter.'|t }}</p>
+    <p>© {{ 'now'|date('Y') }} Impeccabyte. {{ 'Made in Austin, Texas.'|t }}</p>
+  </footer>
+</div>

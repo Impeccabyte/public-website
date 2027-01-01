@@ -61,14 +61,17 @@ $DRUSH cr
 
 # 7. The home page must answer. Caddy's lock is not in this path, because
 #    this asks Drupal directly on the server.
+#    While maintenance mode is on, the right answer is the maintenance page.
 port="${WEB_PORT##*:}"
+expected=200
+[ "$($DRUSH state:get system.maintenance_mode | tr -d '[:space:]')" = "1" ] && expected=503
 code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${port}/")"
-if [ "$code" != "200" ]; then
-  echo "Home page answered $code after the deploy. Check ./scripts/drush watchdog:show."
+if [ "$code" != "$expected" ]; then
+  echo "Home page answered $code after the deploy, not $expected. Check ./scripts/drush watchdog:show."
   exit 1
 fi
 
 # 8. Keep the newest backups only.
 ls -1t "$BACKUP_DIR"/db-*.sql.gz 2>/dev/null | tail -n +"$((KEEP_BACKUPS + 1))" | xargs -r rm -f
 
-echo "Deployed $(git rev-parse --short HEAD). Home page answered 200."
+echo "Deployed $(git rev-parse --short HEAD). Home page answered $code."

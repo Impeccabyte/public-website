@@ -203,3 +203,20 @@ function _impeccabyte_site_hubspot_tracking(array &$attachments): void {
     'impeccabyte_site_hubspot_tracking',
   ];
 }
+
+/**
+ * Implements hook_form_FORM_ID_alter() for system_site_maintenance_mode.
+ */
+function impeccabyte_site_form_system_site_maintenance_mode_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state) {
+  $form['#submit'][] = 'impeccabyte_site_maintenance_mode_submit';
+}
+
+/**
+ * Empties the page cache, so visitors see the change at once.
+ *
+ * Pages already cached for visitors are served before maintenance mode is
+ * checked, so without this they stay up.
+ */
+function impeccabyte_site_maintenance_mode_submit(array &$form, \Drupal\Core\Form\FormStateInterface $form_state) {
+  \Drupal::cache('page')->deleteAll();
+}

@@ -27,3 +27,12 @@ fonts:
   css:
     base:
       css/fonts.css: {}
+
+# The maintenance page renders outside the normal page, so it brings its own.
+maintenance:
+  version: 1.x
+  css:
+    theme:
+      css/maintenance.css: {}
+  dependencies:
+    - impeccabyte/fonts
