@@ -46,6 +46,14 @@ The CRM (the `Impeccabyte/private-crm` repo) runs on the same server as its own 
 - Caddy reaches the CRM as `crm-app:3000` over the shared Docker network `edge`, which `scripts/deploy.sh` creates if it is missing.
 - If the CRM is stopped, app.impeccabyte.com answers 502 and this site is unaffected.
 
+## The maintenance page
+
+While maintenance mode is on, visitors see one page with what we do and how to reach us, and every address answers 503. Turn it on or off in either place:
+- **In the admin:** log in at `/user/login`, go to `/admin/config/development/maintenance` and tick or clear "Put site into maintenance mode". Anyone logged in as an administrator still sees the whole site.
+- **On the server:** run `./scripts/drush maint:set 1` or `./scripts/drush maint:set 0`, then `./scripts/drush cr`, in `/srv/impeccabyte`.
+
+The switch is not part of the config, so a deploy leaves it as it is. The message on the page is config (`config/sync/system.maintenance.yml`), so a message changed only in the admin is undone by the next deploy. A 503 tells search engines to come back later, which suits hours or a few days. app.impeccabyte.com is not affected.
+
 ## The site lock
 
 The site is open (`SITE_LOCK=off`). To put a password on every page and turn off search indexing, for example while something is being fixed:
